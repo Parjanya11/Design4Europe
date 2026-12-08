@@ -69,6 +69,12 @@ Sign-on refuses submissions with a web link or an `@handle` in a name field, and
 3. `npm run spam:cleanup -- out/export.json` is a dry run. It checks every key against the live store and deletes nothing.
 4. `npm run spam:cleanup -- out/export.json --confirm` deletes. The deleted keys are logged in `tools/out/`.
 
+### Delete repeat signatures
+
+Some people signed twice the same way. `npm run duplicates:cleanup -- out/export.json` finds them (same email, same way of signing, same organisation) and keeps each person's newest record. Set up and run it exactly like the spam cleanup above: dry run first, then `--confirm`.
+
+It leaves alone anyone who signed as themselves and again for their institution, or for two different institutions, since those are listed separately and both count. It also leaves alone the same name with two email addresses. Delete any of those by hand only once Hilbrand and Jeroen confirm it.
+
 ### Rotate the export token
 
 `EXPORT_TOKEN` is a Netlify secret: once saved, **it cannot be read back**. Store it in a password manager first.
