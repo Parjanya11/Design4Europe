@@ -14,9 +14,11 @@
 # ---------------------------------------------------------------------
 # Security headers, on every response.
 #
-# The CSP allows only our own domain: no third-party scripts, styles,
-# fonts or connections exist on this site, and this keeps it that way.
-# If something new needs an outside host, add that host here on purpose.
+# The CSP allows only our own domain, with one deliberate exception:
+# Cloudflare Turnstile, the bot check on the sign-on form, needs its
+# script and its iframe from challenges.cloudflare.com. script.js loads
+# it only once a visitor starts on the form. If something else needs an
+# outside host, add that host here on purpose.
 # tools/serve.mjs applies these same headers locally, so `npm run check`
 # fails on anything the policy would block in production.
 #
@@ -26,7 +28,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

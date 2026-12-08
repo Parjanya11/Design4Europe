@@ -132,6 +132,76 @@ const thanks = document.getElementById('signThanks');
 const errorMsg = document.getElementById('signError');
 const signSub = document.getElementById('signSub');
 
+// --- Bot check (Cloudflare Turnstile) -------------------------------------
+// Loaded only once a visitor starts on the form, so someone who only reads
+// the page never contacts Cloudflare. Invisible unless Cloudflare is unsure,
+// then a checkbox appears above the button. Its one-time token goes with
+// the form; netlify/lib/turnstile.js checks it.
+//
+// The site key is public by design. Any other host (deploy previews,
+// localhost) gets Cloudflare's test key, which always passes, so previews
+// stay testable. To switch the check off, empty TURNSTILE_SITEKEY *and* remove
+// TURNSTILE_SECRET in Netlify: a secret without a site key refuses everyone.
+const TURNSTILE_SITEKEY = '0x4AAAAAAGl8ao4kBHYpX9Mv';
+const TURNSTILE_TEST_SITEKEY = '1x00000000000000000000AA';
+const isLiveHost = /(^|\.)design4europe\.eu$/.test(location.hostname);
+const turnstileKey = isLiveHost ? TURNSTILE_SITEKEY : TURNSTILE_TEST_SITEKEY;
+const turnstileBox = document.getElementById('turnstileBox');
+
+let turnstileToken = null;
+let turnstileWidget = null;
+let turnstileWaiters = [];
+let turnstileRequested = false;
+
+function setTurnstileToken(token) {
+  turnstileToken = token;
+  if (token) {
+    turnstileWaiters.forEach((resolve) => resolve(token));
+    turnstileWaiters = [];
+  }
+}
+
+function loadTurnstile() {
+  if (turnstileRequested || !turnstileKey) return;
+  turnstileRequested = true;
+  window.onTurnstileLoad = () => {
+    turnstileWidget = window.turnstile.render(turnstileBox, {
+      sitekey: turnstileKey,
+      action: 'signon',
+      appearance: 'interaction-only',
+      // The full-size checkbox needs 300px; narrow phones get the compact one.
+      size: turnstileBox.parentElement.clientWidth < 340 ? 'compact' : 'flexible',
+      callback: setTurnstileToken,
+      'expired-callback': () => setTurnstileToken(null),
+      'error-callback': () => setTurnstileToken(null),
+    });
+  };
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+  s.async = true;
+  document.head.appendChild(s);
+}
+form.addEventListener('focusin', loadTurnstile);
+form.addEventListener('pointerdown', loadTurnstile);
+
+// Resolves with a token, or null if none arrives in time (the visitor may
+// still need to tick the checkbox).
+function waitForTurnstile(ms) {
+  if (!turnstileKey) return Promise.resolve(null);
+  if (turnstileToken) return Promise.resolve(turnstileToken);
+  loadTurnstile();
+  return new Promise((resolve) => {
+    turnstileWaiters.push(resolve);
+    setTimeout(() => resolve(turnstileToken), ms);
+  });
+}
+
+// Tokens are single use: after any attempt, ask for a fresh one.
+function resetTurnstile() {
+  setTurnstileToken(null);
+  if (turnstileWidget !== null && window.turnstile) window.turnstile.reset(turnstileWidget);
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
@@ -140,9 +210,13 @@ form.addEventListener('submit', async (e) => {
   submitBtn.disabled = true;
 
   try {
+    const body = new FormData(form);
+    const token = await waitForTurnstile(8000);
+    if (token) body.set('cf-turnstile-response', token);
+
     const response = await fetch(SIGNON_ENDPOINT, {
       method: 'POST',
-      body: new FormData(form),
+      body,
       headers: { Accept: 'application/json' },
     });
 
@@ -156,6 +230,7 @@ form.addEventListener('submit', async (e) => {
     thanks.classList.remove('hidden');
     thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (err) {
+    resetTurnstile();
     submitBtn.disabled = false;
     errorMsg.classList.remove('hidden');
     errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
