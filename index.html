@@ -380,6 +380,11 @@
             </div>
           </div>
 
+          <!-- Cloudflare Turnstile bot check, rendered here by script.js once
+               the visitor starts on the form. Usually stays invisible; shows
+               a checkbox only when Cloudflare is unsure. -->
+          <div class="turnstile-box" id="turnstileBox"></div>
+
           <button type="submit" class="btn-submit">Add your signature</button>
           <p class="form-error hidden" id="signError" role="alert">
             Something went wrong sending your signature. Please try again.

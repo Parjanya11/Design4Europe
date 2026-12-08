@@ -46,6 +46,17 @@ process.env.SMTP_PORT = '9';
 // The functions log every failed email; that is expected here, so mute it.
 console.error = () => {};
 
+// Cloudflare Turnstile is stood in for by a fake fetch for the whole run;
+// nothing leaves the machine. `cloudflare.answer` sets its reply.
+const cloudflare = { answer: { success: true }, sent: [] };
+globalThis.fetch = async (url, init) => {
+  cloudflare.sent.push({ url: String(url), body: new URLSearchParams(init.body) });
+  if (cloudflare.answer === 'down') throw new Error('connect ECONNREFUSED');
+  return new Response(JSON.stringify(cloudflare.answer));
+};
+// What the test widget on a preview sends.
+const DUMMY = { 'cf-turnstile-response': 'XXXX.DUMMY.TOKEN.XXXX' };
+
 const signon = await bundle('signon');
 const signatories = await bundle('signatories');
 const exporter = await bundle('export');
@@ -91,7 +102,7 @@ await test('production writes to the live store', async () => {
   assert.equal(store('signatures').length, 1);
 });
 await test('preview writes to its own store and sends no email', async () => {
-  const r = await (await signon(form(person(2)), preview)).json();
+  const r = await (await signon(form(person(2, DUMMY)), preview)).json();
   assert.deepEqual(r, { ok: true, preview: true });
   assert.equal(store('signatures').length, 1);
   assert.equal(store('signatures-preview').length, 1);
@@ -124,6 +135,72 @@ await test('real names, emails and web addresses still sign', async () => {
   await signon(form(person(1)), prod);
   await signon(form(person(3)), unknown);
 });
+
+console.log('turnstile');
+{
+  const { sent } = cloudflare;
+  process.env.TURNSTILE_SECRET = 'live-secret';
+  const count = () => store('signatures').length;
+  const start = count();
+  const withToken = (i, token) => form(person(i, token ? { 'cf-turnstile-response': token } : {}));
+
+  await test('production refuses a sign-on with no token, and stores nothing', async () => {
+    const r = await signon(withToken(10), prod);
+    assert.equal(r.status, 400);
+    assert.equal((await r.json()).turnstile, true);
+    assert.equal(count(), start);
+  });
+  await test('production refuses a token Cloudflare rejects', async () => {
+    cloudflare.answer = { success: false, 'error-codes': ['invalid-input-response'] };
+    const r = await signon(withToken(11, 'forged'), prod);
+    assert.equal(r.status, 400);
+    assert.equal(count(), start);
+  });
+  await test('production accepts a token Cloudflare confirms, checked with the live secret', async () => {
+    cloudflare.answer = { success: true };
+    sent.length = 0;
+    const r = await signon(withToken(12, 'good-token'), prod);
+    assert.equal(r.status, 200);
+    assert.equal(count(), start + 1);
+    assert.equal(sent[0].url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    assert.equal(sent[0].body.get('secret'), 'live-secret');
+    assert.equal(sent[0].body.get('response'), 'good-token');
+  });
+  await test('previews check with the published test secret, never the live one', async () => {
+    sent.length = 0;
+    await signon(withToken(13, 'XXXX.DUMMY.TOKEN.XXXX'), preview);
+    assert.equal(sent[0].body.get('secret'), '1x0000000000000000000000000000000AA');
+  });
+  await test('if Cloudflare is unreachable, the signature still goes through', async () => {
+    cloudflare.answer = 'down';
+    const r = await signon(withToken(14, 'any'), prod);
+    assert.equal(r.status, 200);
+    assert.equal(count(), start + 2);
+  });
+  await test('without TURNSTILE_SECRET the check is skipped, not failed closed', async () => {
+    delete process.env.TURNSTILE_SECRET;
+    cloudflare.answer = { success: false };
+    const r = await signon(withToken(15), prod);
+    assert.equal(r.status, 200);
+    assert.equal(count(), start + 3);
+  });
+  await test('link spam is still dropped silently, before Cloudflare is asked', async () => {
+    process.env.TURNSTILE_SECRET = 'live-secret';
+    sent.length = 0;
+    const r = await signon(form(person(16, { name: SPAM, 'cf-turnstile-response': 'good-token' })), prod);
+    assert.deepEqual(await r.json(), { ok: true });
+    assert.equal(sent.length, 0);
+    assert.equal(count(), start + 3);
+  });
+
+  // Put the store and environment back as the tests below expect them.
+  const m = globalThis.__fakeStores.get('signatures');
+  for (const [k, v] of [...m.entries()]) if (/^p1[2-5]@/.test(v.email)) m.delete(k);
+  delete process.env.TURNSTILE_SECRET;
+  cloudflare.answer = { success: true };
+  globalThis.__fakeStores.get('signatures-preview').clear();
+  await signon(form(person(2, DUMMY)), preview);
+}
 
 console.log('public list');
 for (let i = 5; i < 848; i++) await signon(form(person(i)), prod); // 845 in total

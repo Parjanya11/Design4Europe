@@ -640,6 +640,9 @@ a { color: inherit; }
 .signon-form label.full { grid-column: 1 / -1; }
 /* "Other" specify box sits under Category (col 2), not orphaned under Organisation */
 .signon-form label#categoryOtherLabel { grid-column: 2; }
+/* Bot check: takes no room until Cloudflare actually shows a checkbox. */
+.signon-form .turnstile-box { grid-column: 1 / -1; min-width: 0; }
+.signon-form .turnstile-box:empty { display: none; }
 .signon-form label > span { font: 600 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .signon-form input, .signon-form select {
   border: 1px solid #cdd7ea; border-radius: 6px; padding: 12px 14px;
