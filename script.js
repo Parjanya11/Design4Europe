@@ -161,19 +161,48 @@ function setTurnstileToken(token) {
   }
 }
 
+// The full-size checkbox needs 300px of room inside the form's padding;
+// anything narrower gets the compact square.
+function turnstileSize() {
+  const cs = getComputedStyle(form);
+  const room = form.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  return room < 300 ? 'compact' : 'flexible';
+}
+let turnstileDrawnSize = null;
+
+function renderTurnstile() {
+  turnstileDrawnSize = turnstileSize();
+  turnstileWidget = window.turnstile.render(turnstileBox, {
+    sitekey: turnstileKey,
+    action: 'signon',
+    appearance: 'interaction-only',
+    size: turnstileDrawnSize,
+    // The site is light only; Cloudflare would otherwise follow the
+    // visitor's dark-mode setting.
+    theme: 'light',
+    callback: setTurnstileToken,
+    'expired-callback': () => setTurnstileToken(null),
+    'error-callback': () => setTurnstileToken(null),
+  });
+}
+
 function loadTurnstile() {
   if (turnstileRequested || !turnstileKey) return;
   turnstileRequested = true;
   window.onTurnstileLoad = () => {
-    turnstileWidget = window.turnstile.render(turnstileBox, {
-      sitekey: turnstileKey,
-      action: 'signon',
-      appearance: 'interaction-only',
-      // The full-size checkbox needs 300px; narrow phones get the compact one.
-      size: turnstileBox.parentElement.clientWidth < 340 ? 'compact' : 'flexible',
-      callback: setTurnstileToken,
-      'expired-callback': () => setTurnstileToken(null),
-      'error-callback': () => setTurnstileToken(null),
+    renderTurnstile();
+    // Cloudflare fixes the widget's size when it is drawn. If the form
+    // later gets narrower or wider than the full-size checkbox (a phone
+    // turned, a window resized), draw it again at the size that fits,
+    // unless the visitor has already passed the check.
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (turnstileToken || turnstileSize() === turnstileDrawnSize) return;
+        window.turnstile.remove(turnstileWidget);
+        renderTurnstile();
+      }, 250);
     });
   };
   const s = document.createElement('script');
