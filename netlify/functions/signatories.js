@@ -19,6 +19,7 @@
 
 import { signatureStore, indexStore } from '../lib/stores.js';
 import { loadIndexedSignatures } from '../lib/signature-index.js';
+import { looksLikeSpam } from '../lib/spam.js';
 
 // Signatories type their own country, so the same place arrives several
 // ways. Normalised for counting and display; the stored value is untouched.
@@ -72,9 +73,10 @@ export default async (req, context) => {
     return json({ ok: false, error: 'Could not load the signatory list.' }, 500);
   }
 
-  // Anything pulled down by a moderator is excluded from both the list
-  // and the counts.
-  const live = records.filter((r) => r && r.approved !== 'removed');
+  // Anything pulled down by a moderator, and link spam that got in before
+  // sign-on refused it (../lib/spam.js), is excluded from both the list
+  // and the counts. The spam records stay stored until deleted by hand.
+  const live = records.filter((r) => r && r.approved !== 'removed' && !looksLikeSpam(r));
 
   const publishable = live.filter((r) => r.namePublic === true);
 

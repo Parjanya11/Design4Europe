@@ -12,6 +12,7 @@
 // =====================================================================
 
 import { signatureStore, isPreview } from '../lib/stores.js';
+import { looksLikeSpam } from '../lib/spam.js';
 import nodemailer from 'nodemailer';
 
 const CONNECT_TIMEOUT_MS = 5000;
@@ -53,6 +54,13 @@ export default async (req, context) => {
   // Bots fill hidden fields; humans never see them. Answer 200 so the bot
   // believes it succeeded and does not retry, but store and send nothing.
   if (fields._gotcha) {
+    return json({ ok: true });
+  }
+
+  // --- Link spam --------------------------------------------------------
+  // A link or @handle in a name field (see ../lib/spam.js). Same silent
+  // answer as the honeypot: nothing stored, and above all no email sent.
+  if (looksLikeSpam(fields)) {
     return json({ ok: true });
   }
 
