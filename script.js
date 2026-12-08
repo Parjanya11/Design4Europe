@@ -140,8 +140,9 @@ const signSub = document.getElementById('signSub');
 //
 // The site key is public by design. Any other host (deploy previews,
 // localhost) gets Cloudflare's test key, which always passes, so previews
-// stay testable. While TURNSTILE_SITEKEY is empty the check is off.
-const TURNSTILE_SITEKEY = '';
+// stay testable. To switch the check off, empty TURNSTILE_SITEKEY *and* remove
+// TURNSTILE_SECRET in Netlify: a secret without a site key refuses everyone.
+const TURNSTILE_SITEKEY = '0x4AAAAAAGl8ao4kBHYpX9Mv';
 const TURNSTILE_TEST_SITEKEY = '1x00000000000000000000AA';
 const isLiveHost = /(^|\.)design4europe\.eu$/.test(location.hostname);
 const turnstileKey = isLiveHost ? TURNSTILE_SITEKEY : TURNSTILE_TEST_SITEKEY;
