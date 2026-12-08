@@ -105,6 +105,26 @@ await test('the honeypot stores nothing', async () => {
   assert.equal(store('signatures').length, 2);
 });
 
+const SPAM = '@sofi_feed: Are you online? https://share.google/0fDJbJLeOg7v0Mq3i';
+await test('link spam is answered 200 but stores nothing', async () => {
+  const r = await signon(form(person(4, { name: SPAM, organisation: SPAM, country: SPAM })), prod);
+  assert.deepEqual(await r.json(), { ok: true });
+  assert.equal(store('signatures').length, 2);
+});
+await test('a handle alone, or a link in any text field, is refused', async () => {
+  await signon(form(person(4, { name: 'Chat with @sofi_live' })), prod);
+  await signon(form(person(4, { role: 'see http://spam.example' })), prod);
+  assert.equal(store('signatures').length, 2);
+});
+await test('real names, emails and web addresses still sign', async () => {
+  await signon(form(person(4, { name: "Dr. Anna-Louisa O'Neill", organisation: 'www.center-rog.si' })), prod);
+  await signon(form(person(4, { organisation: 'University of Sussex/Malmö University' })), prod);
+  assert.equal(store('signatures').length, 4);
+  globalThis.__fakeStores.get('signatures').clear(); // keep the counts below unchanged
+  await signon(form(person(1)), prod);
+  await signon(form(person(3)), unknown);
+});
+
 console.log('public list');
 for (let i = 5; i < 848; i++) await signon(form(person(i)), prod); // 845 in total
 await test('output matches the previous implementation, minus the internal field', async () => {
@@ -144,6 +164,19 @@ await test('the index never holds an email address', async () => {
 await test('responses opt into the durable edge cache', async () => {
   const { headers } = await get(signatories, prod);
   assert.match(headers.get('netlify-cdn-cache-control'), /durable/);
+});
+await test('stored link spam is left out of the list and every count', async () => {
+  const before = (await get(signatories, prod)).body;
+  globalThis.__fakeStores.get('signatures').set('2026-12-01T00:00:00.000Z-spam0001', {
+    name: SPAM, organisation: SPAM, country: SPAM, category: 'Design Research faculty',
+    signingAs: 'An individual', namePublic: true, approved: false, email: 'victim@example.org',
+  });
+  const { body } = await get(signatories, prod);
+  assert.ok(!JSON.stringify(body).includes('share.google'));
+  for (const k of ['total', 'listed', 'unlisted', 'countries', 'organisations']) {
+    assert.equal(body[k], before[k], k);
+  }
+  globalThis.__fakeStores.get('signatures').delete('2026-12-01T00:00:00.000Z-spam0001');
 });
 await test('a preview lists only preview signatures', async () => {
   const { body } = await get(signatories, preview);
