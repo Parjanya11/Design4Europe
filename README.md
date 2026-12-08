@@ -60,6 +60,15 @@ Downloads a CSV. Add `&format=json` to read it in the browser; the `count` at th
 
 The public list catches up within about five minutes.
 
+### Delete link spam
+
+Sign-on refuses submissions with a web link or an `@handle` in a name field, and the public list hides any that got in before (`netlify/lib/spam.js`). To remove them from the store as well:
+
+1. Save the JSON export as `tools/out/export.json`.
+2. In `tools/`, set the token for this terminal only: `$env:EXPORT_TOKEN = '...'`
+3. `npm run spam:cleanup -- out/export.json` is a dry run. It checks every key against the live store and deletes nothing.
+4. `npm run spam:cleanup -- out/export.json --confirm` deletes. The deleted keys are logged in `tools/out/`.
+
 ### Rotate the export token
 
 `EXPORT_TOKEN` is a Netlify secret: once saved, **it cannot be read back**. Store it in a password manager first.
