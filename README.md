@@ -12,6 +12,7 @@ The campaign site at **[design4europe.eu](https://design4europe.eu)**: an open l
 | Public list | `netlify/functions/signatories.js` | Names of people who chose to be listed. Never returns an email address. Served from a cached index (`netlify/lib/signature-index.js`). |
 | Export | `netlify/functions/export.js` | The full list, including emails. Token-protected. |
 | Delete | `netlify/functions/admin-delete.js` | Removes named records. Token-protected, dry run by default. |
+| Edit | `netlify/functions/admin-edit.js` | Corrects named fields of named records. Token-protected, dry run by default, keeps the old values. |
 | Tools | `tools/` | Local preview, checks, logo and share-image scripts. **Never deployed.** |
 
 Hosting is Netlify, deploying `main` to production. Every pull request gets a preview link.
@@ -59,6 +60,16 @@ Downloads a CSV. Add `&format=json` to read it in the browser; the `count` at th
 3. If they're right, repeat with `"confirm": true` in the body.
 
 The public list catches up within about five minutes.
+
+### Correct a signature (a typo, a renamed organisation)
+
+1. Write the edits as a list in `tools/out/edits.json` (never committed: it holds names). Take each `key` from the JSON export, and put what the record says now under `expect`, so nothing changes if it has changed since:
+   ```json
+   [{ "key": "KEY", "set": { "country": "Italy" }, "expect": { "country": "Italiy" }, "why": "Asked by email" }]
+   ```
+   Editable: `name`, `role`, `organisation`, `country`, `category`, `signingAs`, `namePublic`, `logoPermission`. Never the email.
+2. In `tools/`, with `$env:EXPORT_TOKEN` set: `npm run records:edit -- out/edits.json` shows each change and changes nothing.
+3. `npm run records:edit -- out/edits.json --confirm` applies them. The public list shows them within about five minutes. Each record keeps its old values in `editHistory`.
 
 ### Delete link spam
 
