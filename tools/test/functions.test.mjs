@@ -60,6 +60,7 @@ const DUMMY = { 'cf-turnstile-response': 'XXXX.DUMMY.TOKEN.XXXX' };
 const signon = await bundle('signon');
 const signatories = await bundle('signatories');
 const exporter = await bundle('export');
+const editor = await bundle('admin-edit');
 // The list endpoint as it was before the index, to prove the refactor changed
 // nothing visible. Refactor guard only: when the list's output is meant to
 // change (e.g. how institutional signatories are shown), delete this and the
@@ -268,6 +269,73 @@ await test('exports the live store with the right token', async () => {
 await test('refuses a wrong token', async () => {
   const r = await exporter(new Request('http://x/?token=nope'), prod);
   assert.equal(r.status, 401);
+});
+
+console.log('admin edit');
+const edit = async (body, token = 'test-token', ctx = prod) => {
+  const r = await editor(
+    new Request('http://x/', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+    ctx,
+  );
+  return { status: r.status, body: await r.json() };
+};
+const liveStore = () => globalThis.__fakeStores.get('signatures');
+const someKey = () =>
+  [...liveStore().entries()].find(([, v]) => v.namePublic && v.signingAs === 'An individual')[0];
+await test('refuses a wrong token and a GET', async () => {
+  assert.equal((await edit({ edits: [{ key: someKey(), set: { country: 'Italy' } }] }, 'nope')).status, 401);
+  assert.equal((await editor(new Request('http://x/'), prod)).status, 405);
+});
+await test('refuses fields that are not editable', async () => {
+  const sets = [{ email: 'x@example.org' }, { submittedAt: 'now' }, { namePublic: 'yes' }, { name: 'x'.repeat(201) }];
+  for (const set of sets) {
+    assert.equal((await edit({ edits: [{ key: someKey(), set }], confirm: true })).status, 400);
+  }
+});
+await test('a dry run shows before and after and changes nothing', async () => {
+  const key = someKey();
+  const was = structuredClone(liveStore().get(key));
+  const { status, body } = await edit({ edits: [{ key, set: { country: 'Finland' } }] });
+  assert.equal(status, 200);
+  assert.equal(body.dryRun, true);
+  assert.deepEqual(body.edits[0].before, { country: was.country });
+  assert.deepEqual(body.edits[0].after, { country: 'Finland' });
+  assert.deepEqual(liveStore().get(key), was);
+});
+await test('a changed record or an unknown key refuses the whole call', async () => {
+  const key = someKey();
+  const was = structuredClone(liveStore().get(key));
+  const set = { country: 'Finland' };
+  assert.equal((await edit({ edits: [{ key, set, expect: { country: 'Atlantis' } }], confirm: true })).status, 409);
+  assert.equal((await edit({ edits: [{ key, set }, { key: 'nope', set }], confirm: true })).status, 404);
+  assert.deepEqual(liveStore().get(key), was);
+});
+await test('a confirmed edit is saved, keeps the old value, and shows on the list at once', async () => {
+  const key = someKey();
+  const was = structuredClone(liveStore().get(key));
+  await get(signatories, prod); // index up to date
+  const { status } = await edit({
+    edits: [{ key, set: { name: '  Edited Name ', country: 'Finland' }, expect: { name: was.name } }],
+    confirm: true,
+  });
+  assert.equal(status, 200);
+  const now = liveStore().get(key);
+  assert.equal(now.name, 'Edited Name');
+  assert.equal(now.email, was.email);
+  assert.deepEqual(now.editHistory.at(-1).before, { name: was.name, country: was.country });
+  fake.reads.count = 0;
+  const { body } = await get(signatories, prod);
+  assert.equal(fake.reads.count, 1); // the patched index, no rebuild
+  assert.ok(body.signatories.some((r) => r.name === 'Edited Name' && r.country === 'Finland'));
+  assert.ok(!JSON.stringify(store('signatures-index')).includes('@example.org'));
+});
+await test('a preview edits only the preview store', async () => {
+  const r = await edit({ edits: [{ key: someKey(), set: { country: 'Finland' } }] }, 'test-token', preview);
+  assert.equal(r.status, 404);
 });
 
 console.log(`\n${passed} passed`);

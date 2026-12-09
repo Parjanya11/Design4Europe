@@ -11,7 +11,9 @@
     "test:functions": "node test/functions.test.mjs",
     "logos:fetch": "node fetch-logos.mjs",
     "logos": "node logos.mjs",
-    "spam:cleanup": "node spam-cleanup.mjs"
+    "spam:cleanup": "node spam-cleanup.mjs",
+    "duplicates:cleanup": "node duplicate-cleanup.mjs",
+    "records:edit": "node record-edit.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.2",
