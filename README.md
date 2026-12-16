@@ -96,7 +96,7 @@ It leaves alone anyone who signed as themselves and again for their institution,
 
 ### Add a signatory logo
 
-1. Drop the file you were sent into `assets/new logos/`. It's a local inbox and isn't committed.
+1. Drop the file you were sent into `assets/new logos/`. It's a local inbox and isn't committed. Logos can also arrive through `logo-inbox/`, where people without the tools (Leon) upload them in the GitHub website; see `logo-inbox/README.md`. Process those on the uploader's pull request branch and `git rm` the inbox file there, so the inbox stays empty.
 2. Look for a cleaner official file, ideally an SVG: view the source of the organisation's site and search for "logo", or try Wikimedia Commons. Only use it if it's the same design as the one you were sent.
 3. Add an entry to `tools/logo-sources.json`: `url` for a web file, or `supplied` with the inbox filename if there's no web version. The `note` field records why.
 4. In `tools/`, run `npm run logos:fetch -- SLUG`, then `npm run logos`. The first downloads the file or trims the supplied one into `assets/source/logos/`. It refuses SVGs with scripts or external references and rejects logos that render blank on white. It also writes a review sheet to `tools/out/logo-sheet.png`. Check that sheet before going on. The second writes the resized WebP to `assets/logos/`.
@@ -128,7 +128,7 @@ No secrets live in this repo.
 ## Security and privacy
 
 - A Content Security Policy in `netlify.toml` allows only this domain, plus Cloudflare Turnstile for the bot check on the form. Fonts are self-hosted. Turnstile loads only once a visitor starts filling in the form, so reading the page sends nothing to a third party. The local preview applies the same headers, so `npm run check` catches anything the policy would block.
-- Netlify publishes the repo root, so `netlify.toml` answers the docs, `tools/`, `parked/`, `netlify/` and `assets/source/` with a 404. Add any new non-site file or folder to that list.
+- Netlify publishes the repo root, so `netlify.toml` answers the docs, `tools/`, `parked/`, `netlify/`, `logo-inbox/` and `assets/source/` with a 404. Add any new non-site file or folder to that list.
 - Names typed by the public are inserted as text, never as HTML. Email content is escaped.
 - People who chose to stay private are counted in the totals but never named.
 

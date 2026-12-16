@@ -17,13 +17,16 @@
 
 import sharp from 'sharp';
 import { trimmed } from './logo-trim.mjs';
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TOOLS, '..');
-const SUPPLIED = path.join(ROOT, 'assets/new logos');
+// Supplied files are looked for in logo-inbox/ first (uploaded through
+// GitHub, committed until processed), then in assets/new logos/ (a local
+// inbox, never committed).
+const SUPPLIED = [path.join(ROOT, 'logo-inbox'), path.join(ROOT, 'assets/new logos')];
 const SRC = path.join(ROOT, 'assets/source/logos');
 const OUT = path.join(TOOLS, 'out');
 
@@ -72,8 +75,13 @@ async function download(entry) {
 
 // Supplied files go in as PNG, trimmed: they're often big exports, and the
 // margin is never wanted. (logos.mjs trims again; that's a no-op.)
+// Supplied SVGs get the same check as downloaded ones: the inbox takes
+// uploads from people outside the repo's day-to-day work.
 async function supplied(entry) {
-  const buf = await (await trimmed(path.join(SUPPLIED, entry.supplied))).png().toBuffer();
+  const file = SUPPLIED.map((dir) => path.join(dir, entry.supplied)).find((f) => existsSync(f));
+  if (!file) throw new Error(`${entry.slug}: "${entry.supplied}" is not in logo-inbox/ or assets/new logos/`);
+  if (/\.svg$/i.test(file)) checkSvg(readFileSync(file, 'utf8'), entry.slug);
+  const buf = await (await trimmed(file)).png().toBuffer();
   return { buf, ext: 'png' };
 }
 
