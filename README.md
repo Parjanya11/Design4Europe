@@ -128,6 +128,7 @@ No secrets live in this repo.
 ## Security and privacy
 
 - A Content Security Policy in `netlify.toml` allows only this domain, plus Cloudflare Turnstile for the bot check on the form. Fonts are self-hosted. Turnstile loads only once a visitor starts filling in the form, so reading the page sends nothing to a third party. The local preview applies the same headers, so `npm run check` catches anything the policy would block.
+- Netlify publishes the repo root, so `netlify.toml` answers the docs, `tools/`, `parked/`, `netlify/` and `assets/source/` with a 404. Add any new non-site file or folder to that list.
 - Names typed by the public are inserted as text, never as HTML. Email content is escaped.
 - People who chose to stay private are counted in the totals but never named.
 

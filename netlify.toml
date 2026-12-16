@@ -12,6 +12,90 @@
   node_bundler = "esbuild"
 
 # ---------------------------------------------------------------------
+# Not part of the site. Netlify publishes the repo root, so without this
+# the docs, tools, parked markup and source logos could be opened on
+# design4europe.eu. Each answers 404 instead.
+# tools/serve.mjs reads these rules too, so the local preview matches.
+# ---------------------------------------------------------------------
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/COPY-PROPOSALS.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitattributes"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/parked/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.github/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/source/*"
+  to = "/404"
+  status = 404
+  force = true
+
+# ---------------------------------------------------------------------
 # Security headers, on every response.
 #
 # The CSP allows only our own domain, with one deliberate exception:
