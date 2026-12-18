@@ -177,3 +177,16 @@ Those proposals need rewording before they can be used.
 | End band | Back to the form · Convinced? Add your signature. | Mockup |
 | Footer | Overview and sign-on | Ours |
 | Share card | Design in FP10, in full. The structure, the timeline, where design research fits in Pillar II, and the text behind our ask. | Ours |
+
+---
+
+## Redesign round, 18 Dec (from the 2 Dec meeting and "How design contributes to FP10" v1.299)
+
+All drafts, marked `data-draft`, for Hilbrand, Jeroen and Valentijn. Strings live in `fp10.js` unless noted.
+
+- **Three roles** (`FP10.roles`): titles, one-line versions for the visual, and longer page 2 text condensed from v1.299. Role 1 says "we propose", since FP10 does not yet name design. Role 2 says "applied in every window", not "between disciplines".
+- **Four bridges** (`FP10.connections`): one line each for C1 to C4 of v1.299.
+- **Per-window proposals** (`propose` on each of the eight windows): one line each, condensed from v1.299 B1 and B2.
+- **Legend labels**: "Design research: a place of its own" and "Design applied in the window's own sector".
+- **Timeline**: "Council seeks agreement on the EU budget" (Dec 2026), trilogue "Not before 2027", CTA "Trilogue is not expected before 2027. Sign while the text can still change."
+- **Left out on purpose**: v1.299's euro figures per window (no euro figures rule; they also do not match the Regulation) and its window names (the site keeps the Specific Programme's exact names).
