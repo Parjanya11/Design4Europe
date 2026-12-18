@@ -143,7 +143,7 @@ const FP10 = {
   roles: [
     { n: 1, key: 'vertical', title: 'Design research, the foundation',
       line: 'Builds and tests the methods design uses to create, collaborate and implement, so design stays evidence-based as challenges change.',
-      where: 'Competitiveness II \u00b7 Society II',
+      where: 'Competitiveness II \u00b7 Society II \u00b7 NEB \u00b7 SSHA pilot',
       more: 'Design research, by design scientists, design practitioners and artists, develops the knowledge, methods and practices that make design an effective driver of innovation: how to create, collaborate and implement together with societal and technological partners. That foundation has to be continually reflected on, evaluated and expanded to stay relevant to Europe\u2019s challenges. We propose that FP10 supports design research as a field that develops vertically, as a discipline of its own.' },
     { n: 2, key: 'horizontal', title: 'Design between society and technology',
       line: 'Turns society\u2019s needs into research questions, and new technology into things people adopt and use.',
