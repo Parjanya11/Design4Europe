@@ -1188,9 +1188,12 @@ a { color: inherit; }
 .di-meta { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
 .di-updated { font: 400 13.5px var(--body); color: var(--ink-3); }
 .di-pdf {
-  padding: 10px 12px; border-radius: 6px; cursor: not-allowed;
-  font: 600 13px var(--body); color: var(--ink-3); background: #fff; border: 1px solid #c9d3e6;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 6px;
+  font: 600 14px var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--blue); text-decoration: none;
 }
+.di-pdf:hover { background: var(--bg-blue); }
+.di-pdf:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.di-pdf-meta { font-weight: 400; color: var(--ink-3); }
 
 /* Jump bar: sticks to the top, scrolls sideways on phones. */
 .jump { position: sticky; top: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
