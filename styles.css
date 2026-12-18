@@ -10,6 +10,13 @@
   --accent-ink:#cc2a0e;   /* same red, darkened to clear 4.5:1 as
                              text on light and behind white text  */
   --blue:      #003198;   /* secondary blue emphasis             */
+  /* Design research (vertical) and applied design (horizontal), from the
+     2 Dec meeting: green instead of red, which read as a warning. */
+  --vert:      #0b7a4b;   /* green, clears 4.5:1 behind white text */
+  --vert-soft: #3cc985;   /* the same green on navy               */
+  --horiz:     #d6e7fb;   /* light blue fill                      */
+  --horiz-line:#6a9be0;   /* its outline                          */
+  --horiz-ink: #1b4d98;   /* text on the light blue               */
   --bg:        #ffffff;
   --bg-soft:   #f7f9fc;   /* soft cards / form background         */
   --bg-blue:   #e9eff8;   /* light-blue "ask" band               */
@@ -467,8 +474,8 @@ a { color: inherit; }
   font: 400 13.5px var(--body); color: var(--ink-2);
 }
 .sm-swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; }
-.sm-swatch.sm-vertical { background: var(--accent-ink); }
-.sm-swatch.sm-horizontal { background: #fff; border: 2px solid var(--blue); }
+.sm-swatch.sm-vertical { background: var(--vert); }
+.sm-swatch.sm-horizontal { background: var(--horiz); border: 2px solid var(--horiz-line); }
 .sm-swatch.sm-initiative { background: #dfe8f8; border: 1px solid #5d7dba; }
 .sm-swatch.sm-grants { background: #f4f8fe; border: 1px dashed #7d96c4; }
 
@@ -508,13 +515,12 @@ a { color: inherit; }
   width: 7px; border-left: 1px solid #b9c6dd; border-bottom: 1px solid #b9c6dd;
   border-bottom-left-radius: 4px;
 }
-/* Design as a sector of its own: dark red on a light tint, not red on red. */
-/* Jeroen's colours, as on the section C map: red where design is a
-   sector in its own right, blue outline where it crosses over. */
-.sm-window.sm-vertical { background: var(--accent-ink); border-color: var(--accent-ink); }
+/* As on the section C map: green where design research has a place of
+   its own, light blue where design is applied to the window's sector. */
+.sm-window.sm-vertical { background: var(--vert); border-color: var(--vert); }
 .sm-window.sm-vertical .sm-window-name, .sm-window.sm-vertical .sm-window-note { color: #fff; }
 .sm-window.sm-vertical .sm-window-name { font-weight: 700; }
-.sm-window.sm-horizontal { background: #fff; border: 2px solid var(--blue); }
+.sm-window.sm-horizontal { background: var(--horiz); border: 2px solid var(--horiz-line); }
 .sm-window.sm-initiative { background: #dfe8f8; border-color: #5d7dba; }
 .sm-window.sm-initiative .sm-window-name { color: #1f3f7d; font-weight: 600; }
 .sm-window.sm-grants { background: #f4f8fe; border: 1px dashed #7d96c4; }
@@ -1050,8 +1056,8 @@ a { color: inherit; }
 .bd-cells-h { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2px; }
 .bd-cell { height: 26px; border-radius: 2px; }
 .bd-cells-h .bd-cell { height: 20px; }
-.bd-vertical { background: #ff5a3d; }
-.bd-horizontal { border: 2px solid #9cb3ea; }
+.bd-vertical { background: var(--vert-soft); }
+.bd-horizontal { background: rgba(214,231,251,.35); border: 2px solid var(--horiz); }
 .bd-unmarked { background: rgba(255,255,255,.16); }
 .bd-base {
   display: flex; align-items: center; gap: 8px;
@@ -1230,8 +1236,8 @@ a { color: inherit; }
 .mp-legend-item { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.45 var(--body); color: var(--ink-2); }
 .mp-legend-item strong { color: var(--ink); }
 .mp-swatch { width: 18px; height: 18px; flex: none; margin-top: 1px; border-radius: 3px; }
-.mp-swatch.mp-vertical { background: var(--accent-ink); }
-.mp-swatch.mp-horizontal { background: #fff; border: 2px solid var(--blue); }
+.mp-swatch.mp-vertical { background: var(--vert); }
+.mp-swatch.mp-horizontal { background: var(--horiz); border: 2px solid var(--horiz-line); }
 .mp-swatch.mp-unmarked { background: #eef1f6; border: 1px solid #c9d3e6; }
 
 .mp { display: flex; flex-direction: column; gap: 8px; }
@@ -1253,9 +1259,9 @@ a { color: inherit; }
 .mp-cell-name { font: 500 13px/1.3 var(--body); overflow-wrap: break-word; hyphens: auto; }
 .mp-cell-hint { font: 700 11px/1.3 var(--body); }
 .mp-cell.mp-unmarked { background: #eef1f6; border: 1px solid #c9d3e6; color: var(--ink-2); }
-.mp-cell.mp-horizontal { background: #fff; border: 2px solid var(--blue); color: var(--ink); }
-.mp-cell.mp-horizontal .mp-cell-hint { color: var(--blue); }
-.mp-cell.mp-vertical { background: var(--accent-ink); border: 2px solid var(--accent-ink); color: #fff; }
+.mp-cell.mp-horizontal { background: var(--horiz); border: 2px solid var(--horiz-line); color: var(--ink); }
+.mp-cell.mp-horizontal .mp-cell-hint { color: var(--horiz-ink); }
+.mp-cell.mp-vertical { background: var(--vert); border: 2px solid var(--vert); color: #fff; }
 .mp-cell.mp-vertical .mp-cell-name { font-weight: 600; }
 .mp-cell:hover { box-shadow: 0 0 0 3px rgba(0, 49, 152, .18); }
 .mp-cell[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--ink); }
@@ -1264,8 +1270,8 @@ a { color: inherit; }
 /* The quote panel opens directly below its row. */
 .mp-panel { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 6px; background: #fff; border: 2px solid var(--ink); }
 .mp-panel[hidden] { display: none; }
-.mp-panel-vertical { border-color: var(--accent-ink); }
-.mp-panel-horizontal { border-color: var(--blue); }
+.mp-panel-vertical { border-color: var(--vert); }
+.mp-panel-horizontal { border-color: var(--horiz-line); }
 .mp-panel-unmarked { border-color: #c9d3e6; }
 .mp-panel-head { margin: 0; font: 700 11px/1.45 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
 .mp-quote { margin: 0; }
@@ -1273,10 +1279,11 @@ a { color: inherit; }
 .mp-quote-ref { margin-top: 4px; font: 400 12.5px var(--body); color: var(--ink-3); }
 .mp-empty { margin: 0; font: 400 14.5px/1.5 var(--body); color: var(--ink-2); }
 
-/* Bridge chips: our own example themes, between each pair. */
-.mp-bridges { list-style: none; margin: 0; padding: 2px 0 6px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
-.mp-chip { padding: 4px 10px; border-radius: 999px; background: var(--bg-blue); font: 500 12px var(--body); color: var(--ink); }
-.mp-chip-key { flex: none; }
+/* What we propose for a window, under its quotes. */
+.mp-propose { margin: 0; padding: 12px 14px; border-radius: 6px; background: var(--bg-soft); border-left: 4px solid var(--horiz-line); }
+.mp-propose-head { display: block; margin-bottom: 4px; font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--horiz-ink); }
+.mp-propose-text { margin: 0; font: 400 15px/1.55 var(--body); color: var(--ink); }
+.mp-propose-ref { display: block; margin-top: 4px; font: 400 12.5px var(--body); color: var(--ink-3); }
 
 /* All quotes, window by window. */
 .aq { margin-top: 22px; border: 1px solid #c9d3e6; border-radius: 6px; background: #fff; }

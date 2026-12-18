@@ -125,8 +125,8 @@ const FP10 = {
   // use the first two; 'unmarked' is the one window with neither.
   designLegendTitle: 'Opportunities for design research',
   designLegend: [
-    { key: 'vertical', label: 'Design as a sector in its own right' },
-    { key: 'horizontal', label: 'Design as a connector across other sectors' },
+    { key: 'vertical', label: 'Design research: a place of its own' },
+    { key: 'horizontal', label: 'Design applied in the window\u2019s own sector' },
     { key: 'initiative', label: 'Design-related initiatives already running' },
     { key: 'grants', label: 'Personal grants open to design research' },
   ],
@@ -179,13 +179,16 @@ const FP10 = {
   //   state        'vertical' | 'horizontal' | 'unmarked' (Jeroen's legend)
   //   detail       a line under the name in the structure map (section A)
   //   note         what the panel says when there is no quote
+  //   propose      what we propose design contributes here: our one-line
+  //                reading of "How design contributes to FP10" (v1.299),
+  //                draft until Jeroen and Valentijn approve it
   //   hint         a few words shown in the cell, taken from its quotes
   //   topic        the SP topic the quotes sit under, where there is one
   //   quotes       exact text and reference (brief, section 6)
   //
-  // States follow Jeroen's latest deck (25 Nov): red 'vertical' where design
-  // is a sector in itself, blue 'horizontal' where it crosses over into
-  // another sector, and the Metrology Partnership alone unmarked. The
+  // States follow Jeroen's latest deck (25 Nov), coloured as agreed on
+  // 2 Dec: green 'vertical' where design research has a place of its own,
+  // light blue 'horizontal' where design is applied to another sector, and the Metrology Partnership alone unmarked. The
   // quotes are the text evidence; a window can be 'horizontal' with no
   // design wording in the text yet.
   pillarTwo: {
@@ -193,11 +196,13 @@ const FP10 = {
       { id: 'comp-1', pillarGroup: 'competitiveness', row: 'I', state: 'horizontal',
         name: 'Clean Energy and Industrial Decarbonisation',
         short: 'Clean Energy & Industrial Decarbonisation',
+        propose: 'Design helps new production and clean energy technologies get adopted, through circular design, product-service systems and citizens taking part in their energy systems.',
         quotes: [] },
       { id: 'soc-1', pillarGroup: 'society', row: 'I', state: 'horizontal',
         name: 'Just Green Transition',
         short: 'Just Green Transition',
         hint: 'circular product design',
+        propose: 'Design involves citizens in the transition and co-creates sustainable ways of living that are fair, inclusive and affordable.',
         quotes: [
           { text: 'circular product design', ref: 'Specific Programme, Art. 11e, p. 23' },
         ] },
@@ -206,6 +211,7 @@ const FP10 = {
         short: 'Biotechnology, Agriculture, Health & Sustainable Transition',
         hint: 'Cultural and Creative Industries',
         topic: 'Cultural and Creative Industries',
+        propose: 'Design turns advances in health, biotechnology and food into products and services people use, through co-creation, prototyping and implementation research.',
         quotes: [
           { text: 'Creative and design methods may also be developed and tested as inputs to industrial innovation, where they contribute to product differentiation.', ref: 'Specific Programme, Art. 11b, p. 18' },
           { text: '…include design from the early stages of the innovation journey, while promoting cultural diversity and socio-cultural value.', ref: 'Specific Programme, Art. 11b, p. 18' },
@@ -217,6 +223,7 @@ const FP10 = {
         short: 'Sustainable, Inclusive & Healthy Societies',
         hint: 'Culture and creative sectors',
         topic: 'Culture, Cultural Heritage, including the Cultural Heritage Cloud and Creative Sectors',
+        propose: 'Design develops accessible, person-centred care, services and policies together with citizens, patients and professionals.',
         quotes: [
           { text: 'support the vitality of its cultural and creative sectors', ref: 'Specific Programme, Art. 11f, p. 26' },
           { text: 'the economic and social contribution of the cultural and creative sectors in Europe', ref: 'Specific Programme, Art. 11f, p. 26' },
@@ -226,14 +233,14 @@ const FP10 = {
       { id: 'comp-3', pillarGroup: 'competitiveness', row: 'III', state: 'horizontal',
         name: 'Digital Leadership',
         short: 'Digital Leadership',
-        hint: 'only chip design',
-        note: 'In the text, design appears only as chip design.',
+        propose: 'Design makes AI and digital technology trustworthy and usable, and connects it to real contexts of use so that it is adopted.',
         quotes: [] },
       { id: 'soc-3', pillarGroup: 'society', row: 'III', state: 'horizontal',
         name: 'Inclusive Digital Societies',
         short: 'Inclusive Digital Societies',
         hint: 'human-centred digital environments',
         topic: 'Human-centred Digital Environments, including Social Media and Addictive Algorithmic Design Patterns',
+        propose: 'Design makes digital services accessible and meaningful for everyone, so that no one is left behind in the digital transition.',
         quotes: [
           // The broadline's title. No page: the brief does not give one.
           { text: 'Human-centred Digital Environments, including Social Media and Addictive Algorithmic Design Patterns', ref: 'Specific Programme, Art. 11g' },
@@ -242,6 +249,7 @@ const FP10 = {
         name: 'Critical Raw Materials, Security and Space',
         short: 'Critical Raw Materials, Security & Space',
         hint: 'design for recovery',
+        propose: 'Design shapes safe and reliable interaction between people and security, materials and space technology, and fits it into how organisations work.',
         quotes: [
           // No page: the brief does not give one for this passage.
           { text: 'design for recovery', ref: 'Specific Programme, Art. 11d' },
@@ -249,6 +257,7 @@ const FP10 = {
       { id: 'soc-4', pillarGroup: 'society', row: 'IV', state: 'horizontal',
         name: 'Resilient Societies',
         short: 'Resilient Societies',
+        propose: 'Design helps communities find shared values and build trust, strengthening their capacity to respond to crises.',
         quotes: [] },
       { id: 'missions', pillarGroup: 'horizontal', row: null, state: 'horizontal',
         name: 'Missions',
@@ -274,14 +283,6 @@ const FP10 = {
           { text: 'in form of a SSHA Sectoral Plan', ref: 'Specific Programme, Art. 11k, p. 30–31; Regulation, Art. 15d' },
         ] },
     ],
-    // Example themes between each Competitiveness and Society pair. These
-    // are the campaign's own examples, not EU text, and always say so.
-    bridges: {
-      I: ['Circular design', 'Transition design'],
-      II: ['Healthy lifestyles', 'Smart and inclusive mobility'],
-      III: ['eHealth', 'Inclusive responsible AI'],
-      IV: ['Smart materials', 'Community design'],
-    },
   },
 
   // --- Evidence: section D of the In detail page ------------------------
@@ -680,8 +681,8 @@ const FP10 = {
       'FP10 drawn as a building: a roof marked ' + P.years.replace('–', ' to ') +
       ', four pillars with Pillar II, Competitiveness and Society, widest and highlighted, and a base reading ' +
       P.status.toLowerCase() + '. Inside Pillar II are its ' + total + ' windows: ' + count('vertical') +
-      ' are red, where design is a sector in its own right, and ' + count('horizontal') +
-      ' are blue, where design crosses over into other sectors.');
+      ' are green, where design research has a place of its own, and ' + count('horizontal') +
+      ' are light blue, where design is applied to the window\u2019s sector.');
 
     const roof = el('div', 'bd-roof');
     roof.appendChild(el('span', 'bd-roof-name', P.name));
@@ -712,25 +713,31 @@ const FP10 = {
   }
 
   // --- 8. Pillar II map (In detail, section C) ----------------------------
-  // Competitiveness | Society in rows I-IV, bridge chips between each pair,
-  // then the Horizontal window as a row. Each cell is a button
+  // Competitiveness | Society in rows I-IV, then the Horizontal window as
+  // a row. Each cell is a button
   // that opens its quotes in a panel directly below its row. One open at
   // a time; opening another closes the first.
   const groupLabel = { competitiveness: 'Competitiveness', society: 'Society', horizontal: 'Horizontal window' };
   const cellTitle = (c) => (c.row ? groupLabel[c.pillarGroup] + ' ' + c.row : groupLabel.horizontal) + ': ' + c.name;
 
+  // The text's own words first, then what we propose. A window with no
+  // design wording says so as a proposal, not as a gap (2 Dec meeting).
   const quoteList = (c) => {
     const frag = document.createDocumentFragment();
-    if (!c.quotes.length) {
-      frag.appendChild(el('p', 'mp-empty', c.note || 'No design wording in the text yet.'));
-      return frag;
-    }
+    if (!c.quotes.length && c.note) frag.appendChild(el('p', 'mp-empty', c.note));
     c.quotes.forEach((q) => {
       const fig = el('figure', 'mp-quote');
       fig.appendChild(el('blockquote', 'mp-quote-text', '“' + q.text + '”'));
       fig.appendChild(el('figcaption', 'mp-quote-ref', q.ref));
       frag.appendChild(fig);
     });
+    if (c.state !== 'unmarked') {
+      const box = el('div', 'mp-propose');
+      box.appendChild(el('span', 'mp-propose-head',
+        c.quotes.length ? 'What we propose' : 'We propose design be included in this window'));
+      if (c.propose) box.appendChild(el('p', 'mp-propose-text', c.propose));
+      frag.appendChild(box);
+    }
     return frag;
   };
 
@@ -797,10 +804,6 @@ const FP10 = {
       });
       map.appendChild(r);
       map.appendChild(panel(panelId));
-      const chips = el('ul', 'mp-bridges');
-      chips.setAttribute('aria-label', 'Our example themes for this pair, not EU text');
-      FP10.pillarTwo.bridges[row].forEach((t) => chips.appendChild(el('li', 'mp-chip', t)));
-      map.appendChild(chips);
     });
 
     map.appendChild(el('p', 'mp-head-h', groupLabel.horizontal));
@@ -815,8 +818,8 @@ const FP10 = {
     host.appendChild(map);
   }
 
-  // Legend for the map: the two states Pillar II's windows use, the one
-  // unmarked window, and the bridge chips.
+  // Legend for the map: the two states Pillar II's windows use and the one
+  // unmarked window.
   function renderLegend() {
     const host = document.getElementById('fp10Legend');
     if (!host) return;
@@ -832,7 +835,6 @@ const FP10 = {
     ['vertical', 'horizontal'].forEach((k) => item(el('span', 'mp-swatch mp-' + k), stateLabel(k)));
     const unmarked = FP10.pillarTwo.cells.filter((c) => c.state === 'unmarked').map((c) => c.name);
     if (unmarked.length) item(el('span', 'mp-swatch mp-unmarked'), FP10.unmarked.label + ': ' + unmarked.join(', '));
-    item(el('span', 'mp-chip mp-chip-key', 'theme'), 'Between a pair: ', el('strong', null, 'our examples'), ', not EU text');
     const box = el('div', 'mp-legend-box');
     box.append(el('p', 'mp-legend-title', FP10.designLegendTitle), ul);
     host.textContent = '';
