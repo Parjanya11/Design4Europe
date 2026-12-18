@@ -40,25 +40,40 @@ async function loadHeaderRules() {
     for (const m of block.matchAll(/^\s*([A-Za-z-]+)\s*=\s*"(.*)"\s*$/gm)) {
       if (m[1] !== 'for') values[m[1]] = m[2];
     }
-    // Netlify patterns use * as the only wildcard: match each part literally.
-    const parts = pattern.split('*');
-    const test = (p) => {
-      if (!p.startsWith(parts[0])) return false;
-      let at = parts[0].length;
-      for (const part of parts.slice(1)) {
-        const i = p.indexOf(part, at);
-        if (i === -1) return false;
-        at = i + part.length;
-      }
-      return parts.length > 1 || at === p.length;
-    };
-    rules.push({ test, values });
+    rules.push({ test: matcher(pattern), values });
   }
   return rules;
 }
 
+// Netlify patterns use * as the only wildcard: match each part literally.
+function matcher(pattern) {
+  const parts = pattern.split('*');
+  return (p) => {
+    if (!p.startsWith(parts[0])) return false;
+    let at = parts[0].length;
+    for (const part of parts.slice(1)) {
+      const i = p.indexOf(part, at);
+      if (i === -1) return false;
+      at = i + part.length;
+    }
+    return parts.length > 1 || at === p.length;
+  };
+}
+
+// Paths that netlify.toml answers with a forced 404 (docs, tools, parked
+// markup): the local preview refuses them too.
+async function loadHiddenPaths() {
+  const toml = await readFile(path.join(ROOT, 'netlify.toml'), 'utf8');
+  return toml.split('[[redirects]]').slice(1)
+    .filter((b) => /status\s*=\s*404/.test(b) && /force\s*=\s*true/.test(b))
+    .map((b) => b.match(/from\s*=\s*"([^"]+)"/)?.[1])
+    .filter(Boolean)
+    .map(matcher);
+}
+
 export async function startServer(port = 8000) {
   const headerRules = await loadHeaderRules();
+  const hidden = await loadHiddenPaths();
   const headersFor = (pathname) =>
     Object.assign({}, ...headerRules.filter((r) => r.test(pathname)).map((r) => r.values));
 
@@ -74,8 +89,10 @@ export async function startServer(port = 8000) {
       res.writeHead(404, { 'content-type': 'application/json' });
       return res.end(JSON.stringify({ ok: false, error: 'Not available in local preview' }));
     }
-    // Mirrors the [[redirects]] in netlify.toml.
-    if (url.pathname.startsWith('/docs/')) { res.writeHead(404); return res.end('Not found'); }
+    if (hidden.some((test) => test(decodeURIComponent(url.pathname)))) {
+      res.writeHead(404, headersFor(url.pathname)); return res.end('Not found');
+    }
+    // Mirrors the /in-detail rewrite in netlify.toml.
     if (url.pathname === '/in-detail') url.pathname = '/in-detail.html';
     let file = path.join(ROOT, decodeURIComponent(url.pathname));
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }

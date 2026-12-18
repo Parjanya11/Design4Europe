@@ -12,6 +12,8 @@
 // =====================================================================
 
 import { signatureStore, isPreview } from '../lib/stores.js';
+import { looksLikeSpam } from '../lib/spam.js';
+import { verifyTurnstile } from '../lib/turnstile.js';
 import nodemailer from 'nodemailer';
 
 const CONNECT_TIMEOUT_MS = 5000;
@@ -56,6 +58,13 @@ export default async (req, context) => {
     return json({ ok: true });
   }
 
+  // --- Link spam --------------------------------------------------------
+  // A link or @handle in a name field (see ../lib/spam.js). Same silent
+  // answer as the honeypot: nothing stored, and above all no email sent.
+  if (looksLikeSpam(fields)) {
+    return json({ ok: true });
+  }
+
   // --- Validation -----------------------------------------------------
   const missing = REQUIRED.filter((key) => !fields[key]);
   if (missing.length > 0) {
@@ -80,6 +89,16 @@ export default async (req, context) => {
   );
   if (oversized.length > 0) {
     return json({ ok: false, error: 'One or more fields is too long.', oversized }, 400);
+  }
+
+  // --- Bot check (Cloudflare Turnstile, see ../lib/turnstile.js) --------
+  // Last of the checks, so a form with a typo costs no call to Cloudflare.
+  // Unlike the honeypot this answers with an error: a real person whose
+  // check failed or expired needs to know, and the page resets the check.
+  const human = await verifyTurnstile(fields['cf-turnstile-response'], context);
+  if (!human.ok) {
+    console.error('Turnstile refused a sign-on:', human.reason);
+    return json({ ok: false, error: 'The security check did not complete.', turnstile: true }, 400);
   }
 
   // --- Build the record ------------------------------------------------
