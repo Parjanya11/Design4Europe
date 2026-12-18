@@ -319,8 +319,10 @@ const FP10 = {
     sources: [
       'Regulation establishing Horizon Europe 2028–2034, 2025/0543 (COD), Parliament’s compromise text',
       'Specific Programme implementing Horizon Europe, 2025/0544 (CNS), Parliament’s compromise text',
-      'McKinsey Design Index: revenue growth and shareholder returns of design-led companies (title and year to add)',
-      'European Commission: the cultural and creative industries’ share of EU GDP value added and of employment (title and year to add)',
+      // Hidden until the title and year are known (Parjanya, 18 Dec):
+      // 'McKinsey Design Index: revenue growth and shareholder returns of design-led companies (title and year to add)',
+      // Hidden until the title and year are known (Parjanya, 18 Dec):
+      // 'European Commission: the cultural and creative industries’ share of EU GDP value added and of employment (title and year to add)',
       'European Commission, 2009: the link between the use of design and national competitiveness (title to add)',
     ],
   },
