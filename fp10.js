@@ -10,7 +10,7 @@
 
 const FP10 = {
   // Shown on the In detail page as "Updated ...".
-  lastUpdated: '2026-11-23',
+  lastUpdated: '2026-12-18',
 
   // The building on page 1: roof and base labels.
   programme: { name: 'FP10', years: '2028\u20132034', status: 'Being negotiated now' },
@@ -32,14 +32,15 @@ const FP10 = {
     { date: '2026-11-10', label: '10 Nov 2026', step: 'ITRE committee votes on compromise amendment', actor: 'European Parliament' },
     { date: '2026-11-23', label: '23 Nov 2026', step: 'Parliament plenary vote', actor: 'European Parliament' },
     { date: '2026-11-26', ends: '2026-11-27', label: '26–27 Nov 2026', step: 'EU heads of government meet', actor: 'European Council' },
-    { date: '2026-12-01', ends: '2027-01-31', label: 'Expected Dec 2026 – Jan 2027', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
-    // TODO: confirm trilogue timing with Jeroen. The deck says only
-    // "(dec-jan)", which is an expectation - trilogue dates are agreed
-    // between the institutions after the plenary vote, not fixed now.
+    // 2 Dec meeting: the Council did not agree the EU budget (MFF), and
+    // trilogue cannot start until it does. No December expectation.
+    { date: '2026-12-01', ends: '2026-12-31', label: 'Dec 2026', step: 'Council seeks agreement on the EU budget', actor: 'Council of the EU' },
+    { date: '2027-01-01', label: 'Not before 2027', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
+    // TODO: exact timing from Jeroen's email on the Council meeting.
   ],
 
   timelineCta: {
-    text: 'Trilogue is expected in December. Sign before the text is locked.',
+    text: 'Trilogue is not expected before 2027. Sign while the text can still change.',
     linkText: 'Add your signature',
     // Root-relative, so the link works from both pages.
     href: '/#sign',
@@ -50,7 +51,7 @@ const FP10 = {
   // names and photos from the deck are deliberately omitted.
   trilogue: {
     heading: 'Three institutions settle the final text',
-    centre: { name: 'Trilogue', timing: 'Expected Dec 2026 – Jan 2027' },
+    centre: { name: 'Trilogue', timing: 'Not before 2027' },
     actors: [
       { name: 'European Commission', brings: 'Its original FP10 proposal', when: 'July 2025' },
       // Not "which names Design": the brief (section 5) says neither text
