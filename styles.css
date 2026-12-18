@@ -436,7 +436,7 @@ a { color: inherit; }
 
 .cx-badge {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; border-radius: 50%; background: var(--accent-ink);
+  width: 24px; height: 24px; border-radius: 50%; background: var(--blue);
   font: 700 12px/1 var(--body); color: #fff; box-shadow: 0 0 0 3px #fff;
 }
 
@@ -447,7 +447,7 @@ a { color: inherit; }
 .cx-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 70ch; }
 .cx-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
 .cx-num {
-  width: 24px; height: 24px; border-radius: 50%; background: var(--accent-ink);
+  width: 24px; height: 24px; border-radius: 50%; background: var(--blue);
   color: #fff; font: 700 12px/24px var(--body); text-align: center;
 }
 .cx-text { font: 400 15px/1.55 var(--body); color: var(--ink-2); }
@@ -521,6 +521,7 @@ a { color: inherit; }
 .sm-window.sm-vertical .sm-window-name, .sm-window.sm-vertical .sm-window-note { color: #fff; }
 .sm-window.sm-vertical .sm-window-name { font-weight: 700; }
 .sm-window.sm-horizontal { background: var(--horiz); border: 2px solid var(--horiz-line); }
+.sm-window.sm-horizontal .sm-window-note { color: var(--horiz-ink); }
 .sm-window.sm-initiative { background: #dfe8f8; border-color: #5d7dba; }
 .sm-window.sm-initiative .sm-window-name { color: #1f3f7d; font-weight: 600; }
 .sm-window.sm-grants { background: #f4f8fe; border: 1px dashed #7d96c4; }
@@ -1349,4 +1350,75 @@ a { color: inherit; }
   .btn-field { display: flex; width: 100%; }
   .ev-quote-text { font-size: 16.5px; }
   .di-end-title { font-size: 26px; }
+}
+
+/* =================================================================
+   THREE ROLES OF DESIGN (page 1 and In detail, from the 2 Dec meeting)
+   Roles 1 and 2 in one picture: Pillar II's eight windows as columns.
+   Role 1 rises in green through its two windows (vertical); role 2 is
+   a light blue band across all eight (horizontal). Role 3 is the bridge
+   diagram (.cx) over the four pillars.
+   ================================================================= */
+.roles { background: #fff; }
+.roles .container { padding-top: 60px; padding-bottom: 60px; }
+.roles-head { max-width: 62ch; }
+.roles .section-title { margin-bottom: 14px; }
+.roles-lead { font: 400 18px/1.55 var(--body); color: var(--ink); margin: 0 0 30px; }
+.roles-3 { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+.roles-3 .rv-role { margin-bottom: 22px; }
+.roles .more { margin-top: 30px; }
+
+.rv { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.rv-chart { max-width: 520px; }
+.rv-cols, .rv-axis, .rv-groups {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 14px repeat(4, minmax(0, 1fr)); column-gap: 8px;
+}
+.rv-cols { position: relative; height: 190px; align-items: end; }
+.rv-col { height: 100%; display: flex; align-items: flex-end; }
+.rv-bar { position: relative; z-index: 0; width: 100%; height: 46%; border-radius: 4px 4px 0 0; background: #e6ebf4; }
+.rv-bar-v { z-index: 2; height: 100%; background: var(--vert); }
+.rv-bar-v .rv-badge { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); }
+/* The band runs across every column, in front of the plain bars and
+   behind the green ones, so the two roles read as woven together. */
+.rv-band {
+  position: absolute; z-index: 1; left: -6px; right: -6px; bottom: 16%; height: 22%;
+  display: flex; align-items: center; padding-left: 4px;
+  background: rgba(214, 231, 251, .92); border: 2px solid var(--horiz-line); border-radius: 6px;
+}
+.rv-axis { margin-top: 8px; }
+.rv-tick { text-align: center; font: 600 12px var(--body); color: var(--ink-2); }
+.rv-groups { margin-top: 4px; }
+.rv-groups span { font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.rv-groups span:first-child { grid-column: 1 / 5; }
+.rv-groups span:last-child { grid-column: 6 / 10; }
+
+.rv-badge {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; font: 700 12px/1 var(--body);
+}
+.rv-badge-v { background: #fff; color: var(--vert); }
+.rv-role .rv-badge-v { background: var(--vert); color: #fff; }
+.rv-badge-h { background: #fff; color: var(--horiz-ink); border: 2px solid var(--horiz-line); }
+.rv-badge-b { background: var(--blue); color: #fff; }
+
+.rv-roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.rv-role { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; align-items: start; }
+.rv-role-title { margin: 1px 0 6px; font: 700 18px/1.3 var(--display); color: var(--ink); }
+.rv-role-line { margin: 0; font: 400 15.5px/1.55 var(--body); color: var(--ink-2); max-width: 62ch; }
+.rv-role-where {
+  display: inline-block; margin: 8px 0 0; padding: 3px 9px; border-radius: 999px;
+  font: 600 12px var(--body); color: var(--ink);
+}
+.rv-role-vertical .rv-role-where { background: #dff3e9; color: #075c38; }
+.rv-role-horizontal .rv-role-where { background: var(--horiz); color: var(--horiz-ink); }
+.rv-caption { grid-column: 1 / -1; margin: 0; font: 400 14px/1.5 var(--body); color: var(--ink-3); max-width: 62ch; }
+
+@media (min-width: 900px) {
+  .rv { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); column-gap: 56px; align-items: center; }
+}
+@media (max-width: 760px) {
+  .roles .container { padding-top: 44px; padding-bottom: 44px; }
+  .rv-cols, .rv-axis, .rv-groups { column-gap: 5px; grid-template-columns: repeat(4, minmax(0, 1fr)) 8px repeat(4, minmax(0, 1fr)); }
+  .rv-cols { height: 160px; }
+  .rv-band { left: -4px; right: -4px; }
 }

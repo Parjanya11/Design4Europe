@@ -135,12 +135,33 @@ const FP10 = {
   designNote:
     'Every box above is a route into FP10. The European Competitiveness Fund is a separate EU fund, tightly linked to FP10, that helps roll out its most successful results.',
 
-  // --- Design as transdisciplinary connector ---------------------------
+  // --- Three roles of design (2 Dec meeting; "How design contributes to
+  // FP10", v1.299). Short lines are ours, drafted for the visual, and
+  // need Valentijn's and Jeroen's OK. "more" is the page 2 text.
+  rolesIntro: 'FP10 is the EU\u2019s research and innovation programme for 2028 to 2034. Design contributes to it in three ways.',
+  rolesAxis: 'Design research grows vertically, as a discipline of its own. Applied design works horizontally, across every window.',
+  roles: [
+    { n: 1, key: 'vertical', title: 'Design research, the foundation',
+      line: 'Builds and tests the methods design uses to create, collaborate and implement, so design stays evidence-based as challenges change.',
+      where: 'Competitiveness II \u00b7 Society II',
+      more: 'Design research, by design scientists, design practitioners and artists, develops the knowledge, methods and practices that make design an effective driver of innovation: how to create, collaborate and implement together with societal and technological partners. That foundation has to be continually reflected on, evaluated and expanded to stay relevant to Europe\u2019s challenges. We propose that FP10 supports design research as a field that develops vertically, as a discipline of its own.' },
+    { n: 2, key: 'horizontal', title: 'Design between society and technology',
+      line: 'Turns society\u2019s needs into research questions, and new technology into things people adopt and use.',
+      where: 'All 8 windows',
+      more: 'Design links societal needs, technological development and real-world implementation, in two directions. It translates society\u2019s needs, values and priorities into requirements for research and innovation. And it translates new technology into applications and experiences that people adopt, accept and keep using. This works horizontally: design applied in every Competitiveness and Society window, with researchers, industry, policymakers, public organisations and citizens.' },
+    { n: 3, key: 'bridge', title: 'Design as a bridge in FP10',
+      line: 'Connects the programme\u2019s parts so FP10 can reach its aims.',
+      where: 'Four bridges' },
+  ],
+
+  // --- Role 3: where design bridges FP10's parts -------------------------
+  // "at" places the numbered badge in the diagram. Numbered in the order
+  // of "How design contributes to FP10" (v1.299), sections C1 to C4.
   connections: [
-    { n: 1, from: 'I', to: 'III', text: 'Between Pillars I, II and III: from science to innovation' },
-    { n: 2, from: 'II', to: 'II', text: 'Between the Competitiveness and Society Windows within Pillar II' },
-    { n: 3, from: 'II', to: 'II', text: 'Between Social Sciences, Humanities and the Arts in the pilot SSHA Sectoral Plan' },
-    { n: 4, from: 'II', to: 'ECF', text: 'Between Pillar II and the ECF: from innovation to business' },
+    { n: 1, at: 'windows', text: 'Between the Competitiveness and Society windows: the technology Europe needs, shaped by what society needs.' },
+    { n: 2, at: 'ssha', text: 'Between the social sciences and humanities and the arts, in the SSHA Sectoral Plan.' },
+    { n: 3, at: 'ecf', text: 'Between Pillar II and the European Competitiveness Fund: from research to the economy.' },
+    { n: 4, at: 'pillars', text: 'Across Pillars I, II and III: from science to innovation and scale-up.' },
   ],
 
   // --- Example research themes, per window pair ------------------------
@@ -409,36 +430,37 @@ const FP10 = {
     host.appendChild(stage);
   }
 
-  // --- 2. Connector diagram (In detail, "Design as a connector") ---------
+  // --- 2. Bridge diagram (role 3; page 1 and In detail) -----------------
   // FP10's four pillars in one frame, the ECF outside it under Pillar II.
-  // Numbered badges mark where each of FP10.connections sits:
-  //   1  a bracket over Pillars I to III (science to innovation)
-  //   2  between the Competitiveness and Society windows, inside Pillar II
-  //   3  on the SSHA Sectoral Plan pilot, inside Pillar II
-  //   4  on the link from Pillar II down to the ECF
+  // Numbered badges mark where each of FP10.connections sits ("at"):
+  //   pillars  a bracket over Pillars I to III (science to innovation)
+  //   windows  between the Competitiveness and Society windows
+  //   ssha     on the SSHA Sectoral Plan pilot, inside Pillar II
+  //   ecf      on the link from Pillar II down to the ECF
   // The diagram is one image to assistive tech; the numbered list after it
   // carries the content. On phones the diagram drops the badges and inner
   // detail (CSS), and the list does the explaining.
   function renderConnectors() {
-    const host = document.getElementById('fp10Connectors');
-    if (!host) return;
+    document.querySelectorAll('[data-fp10-connectors]').forEach(renderConnectorsInto);
+  }
+  function renderConnectorsInto(host) {
     const C = {};
-    FP10.connections.forEach((c) => { C[c.n] = c; });
-    const badge = (n) => el('span', 'cx-badge', String(n));
+    FP10.connections.forEach((c) => { C[c.at] = c; });
+    const badge = (at) => el('span', 'cx-badge', String(C[at].n));
     const pillar = (id) => FP10.pillars.find((p) => p.id === id);
 
     const diagram = el('div', 'cx-diagram');
     diagram.setAttribute('role', 'img');
     diagram.setAttribute('aria-label',
       'Diagram: FP10’s four pillars inside one frame, and the European Competitiveness Fund outside it, below Pillar II. ' +
-      'Numbers 1 to ' + FP10.connections.length + ' mark where design connects; the list below explains each.');
+      'Numbers 1 to ' + FP10.connections.length + ' mark where design bridges them; the list below explains each.');
 
     const frame = el('div', 'cx-frame');
     frame.appendChild(el('span', 'cx-boundary-label', 'FP10'));
 
-    if (C[1]) {
+    if (C.pillars) {
       const span = el('div', 'cx-span');
-      span.appendChild(badge(1));
+      span.appendChild(badge('pillars'));
       frame.appendChild(span);
     }
 
@@ -450,13 +472,13 @@ const FP10 = {
       if (id === 'II') {
         const pair = el('div', 'cx-pair');
         pair.appendChild(el('span', 'cx-sub', 'Competitiveness windows'));
-        if (C[2]) pair.appendChild(badge(2));
+        if (C.windows) pair.appendChild(badge('windows'));
         pair.appendChild(el('span', 'cx-sub', 'Society windows'));
         box.appendChild(pair);
         const ssha = FP10.pillarTwo.cells.find((c) => c.id === 'ssha');
-        if (ssha && C[3]) {
+        if (ssha && C.ssha) {
           const s = el('div', 'cx-sub cx-ssha');
-          s.appendChild(badge(3));
+          s.appendChild(badge('ssha'));
           s.appendChild(document.createTextNode(ssha.short));
           box.appendChild(s);
         }
@@ -466,9 +488,9 @@ const FP10 = {
 
     const out = el('div', 'cx-out');
     const fund = el('div', 'cx-fund');
-    if (C[4]) {
+    if (C.ecf) {
       const link = el('div', 'cx-link');
-      link.appendChild(badge(4));
+      link.appendChild(badge('ecf'));
       fund.appendChild(link);
     }
     const ecf = el('div', 'cx-ecf');
@@ -489,8 +511,91 @@ const FP10 = {
 
     host.textContent = '';
     host.appendChild(diagram);
-    host.appendChild(el('p', 'cx-caption-head', 'Design connects, in four ways:'));
+    host.appendChild(el('p', 'cx-caption-head', 'Design bridges FP10 in four places:'));
     host.appendChild(list);
+  }
+
+  // --- 2b. Roles 1 and 2 in one picture (page 1 and In detail) -----------
+  // Pillar II's eight windows as columns, Competitiveness I-IV then
+  // Society I-IV. Role 1 rises vertically through the two windows it is
+  // linked to; role 2 runs horizontally across all eight. Built from
+  // FP10.pillarTwo.cells (state 'vertical') so it follows the same data
+  // as the map. data-fp10-roles="detail" adds the longer page 2 text.
+  function renderRoles() {
+    document.querySelectorAll('[data-fp10-roles]').forEach((host) => {
+      const detail = host.getAttribute('data-fp10-roles') === 'detail';
+      const R = {};
+      FP10.roles.forEach((r) => { R[r.key] = r; });
+      const order = ['competitiveness', 'society'].flatMap((g) =>
+        ['I', 'II', 'III', 'IV'].map((row) => FP10.pillarTwo.cells.find((c) => c.pillarGroup === g && c.row === row)));
+      const vNames = order.filter((c) => c.state === 'vertical')
+        .map((c) => (c.pillarGroup === 'competitiveness' ? 'Competitiveness ' : 'Society ') + c.row);
+
+      const fig = el('figure', 'rv');
+      const chart = el('div', 'rv-chart');
+      chart.setAttribute('role', 'img');
+      chart.setAttribute('aria-label',
+        'Diagram: Pillar II’s eight windows as columns, Competitiveness I to IV and Society I to IV. ' +
+        'Role 1, design research, rises as a tall green column in ' + vNames.join(' and ') + '. ' +
+        'Role 2, design between society and technology, is a light blue band across all eight.');
+
+      const cols = el('div', 'rv-cols');
+      order.forEach((c, i) => {
+        if (i === 4) cols.appendChild(el('span', 'rv-gap'));
+        const col = el('div', 'rv-col');
+        const bar = el('div', 'rv-bar' + (c.state === 'vertical' ? ' rv-bar-v' : ''));
+        if (c.state === 'vertical') bar.appendChild(el('span', 'rv-badge rv-badge-v', '1'));
+        col.appendChild(bar);
+        cols.appendChild(col);
+      });
+      const band = el('div', 'rv-band');
+      band.appendChild(el('span', 'rv-badge rv-badge-h', '2'));
+      cols.appendChild(band);
+      chart.appendChild(cols);
+
+      const axis = el('div', 'rv-axis');
+      axis.setAttribute('aria-hidden', 'true');
+      order.forEach((c, i) => {
+        if (i === 4) axis.appendChild(el('span'));
+        axis.appendChild(el('span', 'rv-tick', c.row));
+      });
+      const groups = el('div', 'rv-groups');
+      groups.setAttribute('aria-hidden', 'true');
+      groups.append(el('span', null, 'Competitiveness'), el('span', null, 'Society'));
+      chart.append(axis, groups);
+      fig.appendChild(chart);
+
+      const list = el('ol', 'rv-roles');
+      ['vertical', 'horizontal'].forEach((k) => {
+        const r = R[k];
+        const li = el('li', 'rv-role rv-role-' + k);
+        li.appendChild(el('span', 'rv-badge rv-badge-' + (k === 'vertical' ? 'v' : 'h'), String(r.n)));
+        const body = el('div', 'rv-role-body');
+        body.appendChild(el('h3', 'rv-role-title', r.title));
+        body.appendChild(el('p', 'rv-role-line', detail && r.more ? r.more : r.line));
+        body.appendChild(el('p', 'rv-role-where', r.where));
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+      fig.appendChild(list);
+      const cap = el('figcaption', 'rv-caption', FP10.rolesAxis);
+      fig.appendChild(cap);
+
+      host.textContent = '';
+      host.appendChild(fig);
+    });
+    document.querySelectorAll('[data-fp10-role3]').forEach((host) => {
+      const r = FP10.roles.find((x) => x.key === 'bridge');
+      host.textContent = '';
+      const head = el('div', 'rv-role rv-role-bridge');
+      head.appendChild(el('span', 'rv-badge rv-badge-b', String(r.n)));
+      const body = el('div', 'rv-role-body');
+      body.appendChild(el('h3', 'rv-role-title', r.title));
+      body.appendChild(el('p', 'rv-role-line', r.line));
+      head.appendChild(body);
+      host.appendChild(head);
+    });
+    document.querySelectorAll('[data-fp10-roles-intro]').forEach((host) => { host.textContent = FP10.rolesIntro; });
   }
 
   // --- 3. Structure map (In detail, section A) ---------------------------
@@ -893,6 +998,7 @@ const FP10 = {
   const start = () => {
     renderTimeline();
     renderTrilogue();
+    renderRoles();
     renderConnectors();
     renderStructure();
     renderThemes();
