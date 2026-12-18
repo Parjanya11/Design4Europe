@@ -188,5 +188,5 @@ All drafts, marked `data-draft`, for Hilbrand, Jeroen and Valentijn. Strings liv
 - **Four bridges** (`FP10.connections`): one line each for C1 to C4 of v1.299.
 - **Per-window proposals** (`propose` on each of the eight windows): one line each, condensed from v1.299 B1 and B2.
 - **Legend labels**: "Design research: a place of its own" and "Design applied in the window's own sector".
-- **Timeline**: "Council seeks agreement on the EU budget" (Dec 2026), trilogue "Not before 2027", CTA "Trilogue is not expected before 2027. Sign while the text can still change."
+- **Timeline**: "Council seeks agreement on the EU budget" (Dec 2026), trilogue "Early 2027", CTA "Trilogue is expected in early 2027. Sign while the text can still change."
 - **Left out on purpose**: v1.299's euro figures per window (no euro figures rule; they also do not match the Regulation) and its window names (the site keeps the Specific Programme's exact names).

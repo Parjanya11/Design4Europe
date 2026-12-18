@@ -35,12 +35,12 @@ const FP10 = {
     // 2 Dec meeting: the Council did not agree the EU budget (MFF), and
     // trilogue cannot start until it does. No December expectation.
     { date: '2026-12-01', ends: '2026-12-31', label: 'Dec 2026', step: 'Council seeks agreement on the EU budget', actor: 'Council of the EU' },
-    { date: '2027-01-01', label: 'Not before 2027', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
+    { date: '2027-01-01', label: 'Early 2027', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
     // TODO: exact timing from Jeroen's email on the Council meeting.
   ],
 
   timelineCta: {
-    text: 'Trilogue is not expected before 2027. Sign while the text can still change.',
+    text: 'Trilogue is expected in early 2027. Sign while the text can still change.',
     linkText: 'Add your signature',
     // Root-relative, so the link works from both pages.
     href: '/#sign',
@@ -51,7 +51,7 @@ const FP10 = {
   // names and photos from the deck are deliberately omitted.
   trilogue: {
     heading: 'Three institutions settle the final text',
-    centre: { name: 'Trilogue', timing: 'Not before 2027' },
+    centre: { name: 'Trilogue', timing: 'Early 2027' },
     actors: [
       { name: 'European Commission', brings: 'Its original FP10 proposal', when: 'July 2025' },
       // Not "which names Design": the brief (section 5) says neither text
