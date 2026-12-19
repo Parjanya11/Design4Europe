@@ -1,6 +1,6 @@
 # Copy proposals — for Hilbrand and Jeroen to decide
 
-**Status: proposal only. Nothing here is live on the site.**
+**Status:** Proposals A to C below are proposals only and not live. The two-page and 18 Dec rounds further down went live on 19 Dec 2026, with the stakeholders' go-ahead.
 
 The live copy still makes the original ask. This document sets out an
 alternative framing for the hero and The ask, for you to accept, amend or
@@ -99,8 +99,8 @@ list are all unaffected.
 
 ## Two-page round (23 Nov 2026)
 
-**Status: draft, live only on the `feature/two-page` deploy preview.** Every
-string below is marked `data-draft` in the HTML, or is drawn from `fp10.js`.
+**Status: live since 19 Dec 2026.** The `data-draft` markers were removed at
+launch; strings drawn from `fp10.js` are listed with their source.
 Sources: **Mockup** = `docs/design/home-phone.html` or
 `docs/design/in-detail-phone.html`; **Brief** = `docs/BRIEF.md`; **Ours** =
 written in this build, for Hilbrand and Jeroen to approve.
@@ -182,7 +182,7 @@ Those proposals need rewording before they can be used.
 
 ## Redesign round, 18 Dec (from the 2 Dec meeting and "How design contributes to FP10" v1.299)
 
-All drafts, marked `data-draft`, for Hilbrand, Jeroen and Valentijn. Strings live in `fp10.js` unless noted.
+Live since 19 Dec 2026, after Hilbrand, Jeroen and Valentijn's go-ahead. Strings live in `fp10.js` unless noted.
 
 - **Three roles** (`FP10.roles`): titles, one-line versions for the visual, and longer page 2 text condensed from v1.299. Role 1 says "we propose", since FP10 does not yet name design. Role 2 says "applied in every window", not "between disciplines".
 - **Four bridges** (`FP10.connections`): one line each for C1 to C4 of v1.299.
