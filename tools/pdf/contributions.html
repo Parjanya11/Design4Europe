@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How design contributes to FP10 | Design for Europe</title>
+  <!-- Source of the downloadable document on the In detail page.
+       Rendered to PDF by tools/pdf.mjs (npm run pdf), with the site's own
+       styles and visuals, drawn by fp10.js from the same data as the site.
+       Text: "How design contributes to FP10" v1.299, edited to match the
+       site (Specific Programme window names, no euro figures, roles 1-3). -->
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    @page { size: A4; margin: 18mm 17mm 20mm; }
+    @page :first { margin: 0; }
+    html, body { background: #fff; overflow: visible; }
+    body { font: 400 10.5pt/1.55 var(--body); color: var(--ink-2); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .doc { max-width: none; }
+    h1, h2, h3 { color: var(--ink); font-family: var(--display); }
+    p { margin: 0 0 10px; }
+    .cover { break-after: page; height: 297mm; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;
+      margin: 0; padding: 26mm 20mm 20mm; background: var(--navy); color: #fff; }
+    .cover-mark { display: flex; align-items: center; gap: 12px; font: 800 15pt var(--display); }
+    .cover-mark img { width: 38px; height: 36px; }
+    .cover-eyebrow { font: 700 9pt var(--body); letter-spacing: .14em; text-transform: uppercase; color: #ff7a63; margin: 0 0 14px; }
+    .cover h1 { font: 800 36pt/1.08 var(--display); color: #fff; margin: 0 0 18px; max-width: 14ch; }
+    .cover-sub { font: 400 13pt/1.5 var(--body); color: var(--on-navy); max-width: 40ch; margin: 0; }
+    .cover-roles { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 12px; }
+    .cover-roles li { display: flex; gap: 12px; align-items: center; font: 600 12pt var(--body); color: #fff; }
+    .cover-roles .rv-badge-h { background: var(--horiz); border-color: var(--horiz); }
+    .cover-foot { display: flex; justify-content: space-between; font: 400 9pt var(--body); color: var(--on-navy); border-top: 1px solid var(--line-dk); padding-top: 12px; }
+
+    .sec { margin: 0 0 26px; }
+    .sec-break { break-before: page; }
+    .eyebrow { font: 700 8.5pt var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+    .num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font: 700 10pt/1 var(--body); color: #fff; letter-spacing: 0; }
+    .num-v { background: var(--vert); } .num-h { background: var(--horiz); color: var(--horiz-ink); border: 2px solid var(--horiz-line); } .num-b { background: var(--blue); }
+    h2.t { font: 800 21pt/1.15 var(--display); margin: 0 0 12px; }
+    h3.w { font: 700 12.5pt/1.3 var(--display); margin: 18px 0 6px; display: flex; gap: 10px; align-items: baseline; break-after: avoid; }
+    h3.w .wid { font: 700 9pt var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+    .lead { font: 400 12.5pt/1.55 var(--body); color: var(--ink); }
+    .scope { font-style: italic; color: var(--ink-3); }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 600 8.5pt var(--body); margin: 0 0 12px; }
+    .tag-v { background: #dff3e9; color: #075c38; } .tag-h { background: var(--horiz); color: var(--horiz-ink); }
+    .group { font: 700 9pt var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin: 22px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--horiz-line); break-after: avoid; }
+    .win { break-inside: avoid; }
+    .win p:first-of-type { color: var(--ink-3); }
+    .twofold { margin: 0 0 10px; padding-left: 18px; } .twofold li { margin-bottom: 4px; }
+    .fig { margin: 16px 0 22px; break-inside: avoid; }
+    .fig-cap { font: 400 8.5pt/1.45 var(--body); color: var(--ink-3); margin-top: 8px; }
+    .callout { break-inside: avoid; padding: 12px 14px; background: var(--bg-soft); border-left: 4px solid var(--blue); border-radius: 4px; color: var(--ink); }
+    .end { margin-top: 30px; padding: 18px 20px; background: var(--navy); color: var(--on-navy); border-radius: 8px; break-inside: avoid; }
+    .end strong { color: #fff; font: 700 13pt var(--display); display: block; margin-bottom: 4px; }
+
+    /* Site components in print: no interaction affordances. */
+    .rv-caption { display: none; }
+    .rv-cols { height: 130px; }
+    .rv-chart { max-width: 440px; }
+    .rv-role-title { font-size: 12.5pt; margin-bottom: 3px; }
+    .rv-role-line { font-size: 10pt; }
+    .rv-roles { gap: 12px; }
+    .rv-role-where { margin-top: 4px; }
+    .rv { gap: 18px; }
+    .mp-cell::after { content: none; }
+    .mp-cell { min-height: 64px; padding: 8px 10px; }
+    .mp-row-h .mp-cell { min-height: 52px; }
+    .mp-legend-box { margin-bottom: 14px; }
+    .mp-legend { grid-template-columns: repeat(3, auto); }
+    .cx-caption-head, .cx-list { display: none; }
+  </style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============================ COVER ============================ -->
+  <section class="cover">
+    <div class="cover-mark"><img src="/assets/visual-design-for-europe-icon.svg" alt="" />Design for Europe</div>
+    <div>
+      <p class="cover-eyebrow">Contributions to the FP10 programme</p>
+      <h1>How design contributes to FP10</h1>
+      <p class="cover-sub">Three roles of design that help FP10, the EU&rsquo;s research and innovation programme for 2028 to 2034, reach its aims.</p>
+      <ol class="cover-roles">
+        <li><span class="rv-badge rv-badge-v" style="background:var(--vert);color:#fff">1</span>Design research, the foundation</li>
+        <li><span class="rv-badge rv-badge-h">2</span>Design between society and technology</li>
+        <li><span class="rv-badge rv-badge-b" style="box-shadow:0 0 0 2px #fff">3</span>Design as a bridge in FP10</li>
+      </ol>
+    </div>
+    <div class="cover-foot"><span>A living document &middot; December 2026</span><span>design4europe.eu</span></div>
+  </section>
+
+  <!-- ============================ INTRODUCTION ============================ -->
+  <section class="sec">
+    <p class="eyebrow">Introduction and call for participation</p>
+    <h2 class="t">Design for Europe</h2>
+    <p class="lead">This document, initiated by the Faculty of Industrial Design Engineering at TU Delft, gives concrete suggestions for strengthening the structural embedding of Design (research, education and industry) in the recent FP10 compromise proposal by Ehler and Repasi.</p>
+    <p>We welcome the opportunities already identified for Design and the growing recognition of its strategic value for Europe within ITRE. Design strengthens FP10&rsquo;s ambitions for innovation, sovereignty and competitiveness by connecting people, technologies and systems through human-centred, system-centred and transdisciplinary approaches, accelerating the translation of research into societal and economic impact. Design can therefore contribute significantly to each of the four Competitiveness windows and four Society windows proposed for FP10. In some windows this contribution is already acknowledged; in others, substantial opportunities remain to be explored. Beyond these thematic contributions, Design plays a unique role in connecting different pillars, funding instruments and disciplines within FP10.</p>
+    <p>This living document sets out three roles of Design:</p>
+    <!-- Roles 1 and 2 in one picture, as on the site. -->
+    <div class="fig">
+      <div data-fp10-roles></div>
+    </div>
+    <p class="callout">Contributions are welcome, provided they are concise. To help substantiate this document, please send short comments on the relevant windows or connections to <strong>contact@design4europe.eu</strong>, with your name, research group, relevant projects, and any missing topics, terminology or design contributions.</p>
+  </section>
+
+  <!-- ============================ ROLE 1 ============================ -->
+  <section class="sec sec-break">
+    <p class="eyebrow"><span class="num num-v">1</span>Role 1</p>
+    <h2 class="t">Design research, the foundation</h2>
+    <p class="scope">Design research by design scientists, design practitioners and agencies, and artists.</p>
+    <span class="tag tag-v">Competitiveness II &middot; Society II &middot; NEB &middot; SSHA pilot</span>
+    <p>Design research, by design scientists, design practitioners and artists, is a core discipline underpinning and driving innovation. It develops and advances the knowledge, methods and practices that make design an effective driver of societal and technological innovation: for example, methods of creation, collaboration and implementation for use in a transdisciplinary innovation context involving societal and technological partners.</p>
+    <p>This foundation needs to be continually and critically reflected on, evaluated, positioned, refined and expanded, so that it stays relevant and able to address emerging European societal and technological challenges. To this aim, we propose that FP10 positions Design research as a vertically developing field.</p>
+  </section>
+
+  <!-- ============================ ROLE 2 ============================ -->
+  <section class="sec">
+    <p class="eyebrow"><span class="num num-h">2</span>Role 2</p>
+    <h2 class="t">Design between society and technology</h2>
+    <span class="tag tag-h">All 8 windows: Competitiveness I to IV, Society I to IV</span>
+    <p><strong style="color:var(--ink)">Design as a driver of change.</strong> Design enables crucial connections between societal needs, technological development and implementation in real-world contexts. Its role is twofold:</p>
+    <ol class="twofold" type="a">
+      <li>Translating societal needs, values and priorities into requirements for research and innovation, so that technology development keeps its societal relevance and supports European priorities.</li>
+      <li>Translating technological innovations into meaningful applications and experiences that support adoption, acceptance, implementation and long-term societal impact.</li>
+    </ol>
+    <p>Through this role, design operates horizontally: it is applied across the sectors of every window. It strengthens collaboration among researchers, (creative) industry, policymakers, public organisations and citizens, helping to make innovation both impactful and socially sustainable.</p>
+
+    <div class="fig">
+      <div id="fp10Legend"></div>
+      <div id="fp10Map"></div>
+      <p class="fig-cap">Pillar II window by window, in pairs by theme (our reading). Green: design research has a place of its own. Light blue: design applied to the window&rsquo;s sector. The quotes from the texts are on design4europe.eu/in-detail.</p>
+    </div>
+
+    <p class="group">The four Competitiveness windows</p>
+    <div class="win">
+      <h3 class="w"><span class="wid">Competitiveness I</span>Clean Energy and Industrial Decarbonisation</h3>
+      <p>This window focuses on Europe&rsquo;s transition towards competitive, clean and resilient industries and energy systems. It covers four areas: advanced manufacturing technologies, low-carbon and circular industries, net-zero technologies, and clean and efficient energy systems.</p>
+      <p>Design contributes through research on robotics, AI-supported production, digital twins, smart factories, circular design and sustainable product-service systems. Through its human-centred and systems-oriented approaches, Design helps create and integrate new technologies into industrial practice and supports their adoption. Design also contributes to clean energy systems through energy infrastructure design, citizen participation, community energy initiatives and energy resilience, helping to accelerate and co-create the societal embedding of sustainable solutions.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="wid">Competitiveness II</span>Biotechnology, Agriculture, Health, and Sustainable Transition</h3>
+      <p>This window focuses on strengthening Europe&rsquo;s competitiveness in health, biotechnology, agriculture, food systems and the bioeconomy. It supports the development and implementation of innovative technologies and solutions that contribute to healthier populations, sustainable food production and a resilient bio-based economy.</p>
+      <p>Design contributes through the co-creative development of health technologies, biotechnology applications, food innovations and bio-based solutions. Through prototyping, stakeholder integration, implementation research and innovation adoption, Design helps translate scientific and technological advances into scalable products, services and innovation ecosystems that generate societal and economic value.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="wid">Competitiveness III</span>Digital Leadership</h3>
+      <p>This window focuses on strengthening Europe&rsquo;s competitiveness and strategic autonomy in digital technologies, including artificial intelligence, advanced computing, semiconductors, data infrastructures, cybersecurity, connectivity and other critical digital capabilities. It aims to reinforce Europe&rsquo;s digital leadership and innovation capacity through the development, deployment and uptake of key digital technologies.</p>
+      <p>Design contributes through the development of trustworthy digital products and services, human-AI collaboration, digital prototyping and responsible innovation. Through its human-centred and transdisciplinary approaches, Design helps translate advances in AI, data technologies, cybersecurity and digital infrastructures into deployable solutions for industry, government and society. By connecting technological opportunities with real-world contexts of use and innovation ecosystems, Design supports technology adoption, implementation, market readiness and European digital leadership.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="wid">Competitiveness IV</span>Critical Raw Materials, Security and Space</h3>
+      <p>This window focuses on strengthening Europe&rsquo;s strategic autonomy, resilience and competitiveness in critical raw materials, security, defence and space technologies. It supports the development of secure supply chains, advanced materials, resilient infrastructures, security capabilities and space-based systems that are critical to Europe&rsquo;s sovereignty and preparedness.</p>
+      <p>Design contributes through human factors engineering, decision-support systems, resilient technology development, and the design of secure and reliable human-technology interactions. Through its system-centred and transdisciplinary approaches, Design helps integrate technologies, organisations, infrastructures and operational contexts into coherent security and resilience ecosystems. By connecting technological capabilities with implementation contexts, Design supports preparedness, operational effectiveness, technology adoption and European strategic autonomy.</p>
+    </div>
+
+    <p class="group">The four Society windows</p>
+    <div class="win">
+      <h3 class="w"><span class="wid">Society I</span>Just Green Transition</h3>
+      <p>This window focuses on making Europe&rsquo;s sustainability transition not only technologically feasible but also socially fair and inclusive. It addresses the societal dimensions of climate neutrality, environmental sustainability and behavioural change, with attention to citizens, communities and vulnerable groups.</p>
+      <p>Design contributes through social design, community support, citizen participation, and the co-creation of sustainable practices and lifestyles. Using value-centred and equity-oriented design approaches, Design helps balance societal values such as sustainability, inclusion, affordability, autonomy and community cohesion. Through its human-centred and system-centred approaches, Design supports socially accepted and equitable transition pathways towards sustainable futures.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="wid">Society II</span>Sustainable, Inclusive and Healthy Societies</h3>
+      <p>This window focuses on strengthening health, well-being, inclusion and social cohesion across Europe. It addresses challenges related to demographic change, healthy ageing, inequalities, access to services, mental health and societal participation.</p>
+      <p>Design contributes through human-centred service innovation, social design, and systems design for healthy society ecosystems. By helping stakeholders navigate diverse needs and values related to health, well-being, inclusion, autonomy and quality of life, Design supports the development of accessible and person-centred services, products and policies. Through collaboration with citizens, patients, professionals and public organisations, Design helps strengthen integrated health and care ecosystems that improve quality of life and social cohesion.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="wid">Society III</span>Inclusive Digital Societies</h3>
+      <p>This window focuses on making Europe&rsquo;s digital transformation inclusive, trustworthy and beneficial for all citizens. It addresses challenges related to digital participation, accessibility, digital rights, trust, digital literacy, and the societal implications of emerging digital technologies.</p>
+      <p>Design contributes through responsible digital innovation, inclusive digital design, digital literacy and digital equity. By making digital technologies, services and infrastructures accessible and meaningful for diverse user groups, Design helps prevent individuals and communities from being left behind in the digital transition. Through human-centred and systems-oriented approaches, Design supports trustworthy digital ecosystems that foster transparency, participation and informed engagement, while helping address challenges such as misinformation and unequal access to digital opportunities.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="wid">Society IV</span>Resilient Societies</h3>
+      <p>This window focuses on strengthening Europe&rsquo;s capacity to withstand and respond to societal challenges, crises and disruptions. It addresses resilience at the level of communities, institutions, governance, security and public services, with particular attention to preparedness, trust, democratic stability and social cohesion.</p>
+      <p>Design contributes by helping societies identify and uphold shared values that support social cohesion, solidarity and democratic resilience. Through human-centred and systems-oriented approaches, Design helps bridge differences across diverse individuals, groups, cultures and regions. By fostering value-sensitive approaches to societal challenges, Design helps strengthen trust and solidarity at the individual, community and societal level, addressing polarisation and increasing the collective capacity to respond to crises, uncertainty and societal change.</p>
+    </div>
+  </section>
+
+  <!-- ============================ ROLE 3 ============================ -->
+  <section class="sec sec-break" id="role3">
+    <p class="eyebrow"><span class="num num-b">3</span>Role 3</p>
+    <h2 class="t">Design as a bridge in FP10</h2>
+    <p class="lead">Design connects parts of the programme so that FP10 can reach its aims. This is about how FP10 is organised: the four bridges below join its parts.</p>
+    <div class="fig">
+      <div class="cx" data-fp10-connectors></div>
+      <p class="fig-cap">FP10&rsquo;s four pillars, and the European Competitiveness Fund outside it. The numbers mark the four bridges described below.</p>
+    </div>
+
+    <div class="win">
+      <h3 class="w"><span class="num num-b">1</span>Bridging the Competitiveness and Society windows</h3>
+      <p>Design plays a unique transdisciplinary role in FP10 by connecting the Competitiveness and Society windows. The Competitiveness windows focus on developing the technologies, industrial capabilities and innovations Europe needs, while the Society windows focus on making sure these innovations contribute to sustainable, inclusive, healthy and resilient societies.</p>
+      <p>Design connects these ambitions in three ways. First, it translates societal challenges, values and needs into innovation opportunities, so that research and technology development address real societal demands. Second, it connects science with industry by supporting the development, implementation, scaling and market readiness of technology and innovations. Third, it connects industry and innovation ecosystems with society by supporting the adoption, acceptance and societal embedding of new technologies, products, services and policies.</p>
+      <p>Through its human-centred, system-centred and transdisciplinary methods, Design brings together technology, industry, the social and behavioural sciences, art, policymakers and citizens. In doing so, it helps make sure that technological progress creates societal impact, while societal needs and values continuously inform technological progress and Europe&rsquo;s innovation agenda.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="num num-b">2</span>Bridging the social sciences and humanities and the arts</h3>
+      <p>The SSHA Sectoral Plan aims to strengthen Europe&rsquo;s Social Sciences, Humanities and the Arts ecosystem through long-term, bottom-up, excellence-based collaboration. By developing a shared strategic agenda, strengthening capacities and reducing fragmentation across Europe, it enables SSHA communities to contribute systematically to the Competitiveness and Society windows.</p>
+      <p>Design bridges SSH and the Arts. Through its research, education, industry and creative practice communities, design has the experience and methods to translate SSH knowledge about human behaviour, society, culture and values into opportunities for artistic expression, as well as into tangible products, services, systems, policies, experiences and cultural interventions. At the same time, it connects artistic and creative practices to societal and technological challenges, generating new forms of knowledge, engagement and innovation for SSH. By strengthening the links between SSH and the Arts, design serves as a key enabling and connecting capability within the SSHA ecosystem, helping to transform knowledge into societal, cultural and economic value and increasing the impact of the SSHA Sectoral Plan across all Pillar II windows.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="num num-b">3</span>Bridging Pillar II and the European Competitiveness Fund</h3>
+      <p>Pillar II serves as the research and innovation engine of the European Competitiveness Fund (ECF). The Competitiveness windows contribute to Europe&rsquo;s strategic autonomy, industrial leadership and economic resilience, while the Society windows make sure these ambitions align with societal needs and public benefit. Decoupling FP10&rsquo;s Pillar II from the ECF preserves Horizon Europe as an autonomous, excellence-based research and innovation programme, but also creates a greater need to connect competitiveness objectives with societal impact.</p>
+      <p>Design can bridge this gap from research to the economy. Through its research, education and industry communities, design provides the methods, networks and experience to connect technological and scientific innovation with human needs, societal values, cultural contexts and market opportunities. Design translates research outcomes into products, services, systems, policies, experiences and business models that citizens and societal partners can adopt sustainably, while bringing societal challenges and user perspectives back into research and innovation. By connecting knowledge creation, societal demand, creative exploration and economic application, design helps bridge the Competitiveness and Society windows of Pillar II, so that Europe&rsquo;s investments in research and innovation generate both economic competitiveness and sustainable societal value.</p>
+    </div>
+    <div class="win">
+      <h3 class="w"><span class="num num-b">4</span>Coherence across Pillars I, II and III: from science to innovation</h3>
+      <p>The three pillars form a continuum from knowledge creation to societal and economic impact. Pillar I generates excellent scientific knowledge and research capacity, Pillar II translates this knowledge into collaborative research and innovation addressing competitiveness and societal challenges, and Pillar III supports the uptake, scaling and commercialisation of innovations. Together, they make sure that scientific discoveries can progress from fundamental research to implementation and impact for society and the economy.</p>
+      <p>Design can bridge and strengthen the coherence between Pillars I, II and III. Between Pillars I and II, design helps translate scientific knowledge into research and innovation opportunities by connecting researchers with societal stakeholders, industry, public authorities and citizens. Through participatory, human-centred and systems-oriented approaches, design supports the transformation of scientific insights into solutions for societal and economic challenges. Between Pillars II and III, design helps translate innovation into adoption, implementation and scale-up. By integrating user needs, societal values, market opportunities and ecosystems, design helps turn research outcomes into products, services, systems, policies and business models that generate both economic competitiveness and sustainable societal value.</p>
+    </div>
+
+    <div class="end">
+      <strong>Add your signature</strong>
+      Support the open letter for a structural place for Design in FP10 at design4europe.eu. Contributions to this document: contact@design4europe.eu.
+    </div>
+  </section>
+
+</div>
+<script src="/fp10.js"></script>
+</body>
+</html>

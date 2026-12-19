@@ -92,6 +92,8 @@ export async function startServer(port = 8000) {
     if (hidden.some((test) => test(decodeURIComponent(url.pathname)))) {
       res.writeHead(404, headersFor(url.pathname)); return res.end('Not found');
     }
+    // Mirrors the /in-detail rewrite in netlify.toml.
+    if (url.pathname === '/in-detail') url.pathname = '/in-detail.html';
     let file = path.join(ROOT, decodeURIComponent(url.pathname));
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
     try {
