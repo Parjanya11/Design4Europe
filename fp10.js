@@ -10,7 +10,7 @@
 
 const FP10 = {
   // Shown on the In detail page as "Updated ...".
-  lastUpdated: '2026-12-18',
+  lastUpdated: '2026-12-19',
 
   // The building on page 1: roof and base labels.
   programme: { name: 'FP10', years: '2028\u20132034', status: 'Being negotiated now' },
@@ -323,7 +323,8 @@ const FP10 = {
       // 'McKinsey Design Index: revenue growth and shareholder returns of design-led companies (title and year to add)',
       // Hidden until the title and year are known (Parjanya, 18 Dec):
       // 'European Commission: the cultural and creative industries’ share of EU GDP value added and of employment (title and year to add)',
-      'European Commission, 2009: the link between the use of design and national competitiveness (title to add)',
+      // Hidden until the title is known, like the two above:
+      // 'European Commission, 2009: the link between the use of design and national competitiveness (title to add)',
     ],
   },
 };
