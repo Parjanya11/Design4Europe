@@ -25,7 +25,9 @@ const FP10 = {
 
   // --- Legislative timeline -------------------------------------------
   // "date" is the sort/compare key. "ends" is optional, for steps that
-  // span days. Status (past / now / future) is computed from today.
+  // span days. "ongoing: true" keeps a step current until it is edited,
+  // for steps with no known end. Status (past / now / future) is computed
+  // from today.
   timeline: [
     { date: '2025-07-01', label: 'Jul 2025', step: 'Commission publishes FP10 proposal', actor: 'European Commission' },
     { date: '2026-06-01', label: 'Jun 2026', step: 'Council agrees its FP10 position', actor: 'Council of the EU' },
@@ -34,7 +36,10 @@ const FP10 = {
     { date: '2026-11-26', ends: '2026-11-27', label: '26–27 Nov 2026', step: 'EU heads of government meet', actor: 'European Council' },
     // 2 Dec meeting: the Council did not agree the EU budget (MFF), and
     // trilogue cannot start until it does. No December expectation.
-    { date: '2026-12-01', ends: '2026-12-31', label: 'Dec 2026', step: 'Council seeks agreement on the EU budget', actor: 'Council of the EU' },
+    // Open-ended: stays "We are here" until the Council agrees the budget.
+    // When it does, replace `ongoing: true` with the real `ends` date and
+    // give Trilogue its confirmed start, or the marker moves too early.
+    { date: '2026-12-01', ongoing: true, label: 'Since Dec 2026', step: 'Council seeks agreement on the EU budget', actor: 'Council of the EU' },
     { date: '2027-01-01', label: 'Early 2027', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
     // TODO: exact timing from Jeroen's email on the Council meeting.
   ],
@@ -354,7 +359,7 @@ const FP10 = {
     const steps = FP10.timeline.map((s) => {
       const end = new Date(s.ends || s.date);
       end.setHours(23, 59, 59, 999);
-      return { ...s, passed: end < today };
+      return { ...s, passed: !s.ongoing && end < today };
     });
     return { steps, nowIndex: steps.findIndex((s) => !s.passed) };
   };
