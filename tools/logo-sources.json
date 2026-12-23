@@ -20,6 +20,7 @@
     { "slug": "dassault-systemes", "name": "Dassault Systèmes", "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dassault_Systemes_Logo.svg", "note": "Same design as the supplied JPEG; vector preferred." },
     { "slug": "design-education-trust", "name": "The Design Education Trust" },
     { "slug": "design-school-kolding", "name": "Design School Kolding", "supplied": "design school kolding.jpg", "note": "No official web source found." },
+    { "slug": "design-society", "name": "The Design Society", "supplied": "designsocietylogo.svg", "note": "Uploaded by Leon through logo-inbox (PR #27)." },
     { "slug": "designaustria", "name": "designaustria", "url": "https://www.designaustria.at/wp-content/themes/damodern/assets/img/logo.svg" },
     { "slug": "designtech", "name": "Designtech" },
     { "slug": "dutch-design-foundation", "name": "Dutch Design Foundation", "note": "Kept the stacked mark; the one-line wordmark is a different design." },
@@ -41,6 +42,7 @@
     { "slug": "pakhuis-de-zwijger", "name": "Pakhuis de Zwijger", "supplied": "Pakhuis De Zwijger.jpg", "note": "No official web source found." },
     { "slug": "paris-saclay-design-spot", "name": "Universite Paris-Saclay, Design Spot", "note": "Commons has the general university logo, not Design Spot." },
     { "slug": "pdr", "name": "pdr." },
+    { "slug": "phd-sdps", "name": "PhD in Service Design for Public Sector", "supplied": "DOTT_SDPS-1.png", "note": "Uploaded by Leon through logo-inbox (PR #27)." },
     { "slug": "polimi-design", "name": "Politecnico di Milano, Scuola del Design", "supplied": "Politecnico Milano.jpg", "note": "design.polimi.it's SVG drops the 'Scuola del Design' line." },
     { "slug": "sapienza", "name": "Sapienza Università di Roma", "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Uniroma1.svg", "note": "The supplied JPEG had a transparency checkerboard baked into it." },
     { "slug": "sid", "name": "Società Italiana di Design", "supplied": "SID Societa Italiana di Design.jpg", "note": "No official web source found." },
@@ -49,6 +51,7 @@
     { "slug": "tue-id", "name": "TU/e Industrial Design", "note": "Commons has the general TU/e logo, not the Industrial Design mark." },
     { "slug": "tum", "name": "Technical University of Munich", "supplied": "TUM.jpg", "note": "Commons has the TUM mark alone, without the name block." },
     { "slug": "universitat-valencia", "name": "Universitat de València", "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Universitat_de_Val%C3%A8ncia_logo.svg", "note": "The supplied JPEG had a transparency checkerboard baked into it." },
+    { "slug": "uvt", "name": "West University of Timișoara", "supplied": "UVT_Logo.png", "note": "Uploaded by Leon through logo-inbox (PR #26)." },
     { "slug": "vdid", "name": "Verband Deutscher Industrie Designer", "url": "https://www.vdid.de/images/VDID-Logo.svg" },
     { "slug": "wageningen-ur", "name": "Wageningen University & Research", "note": "wur.nl only serves the Dutch 'Universiteit' wordmark." },
     { "slug": "wallonie-design", "name": "Wallonie Design", "url": "https://www.walloniedesign.be/wp-content/uploads/2023/11/wallonie-design-logo.png" }
