@@ -760,7 +760,8 @@ const FP10 = {
     const { steps, nowIndex } = timelineSteps();
     const now = steps[nowIndex];
     if (!now) { host.closest('.now-line').hidden = true; return; }
-    host.textContent = now.step + ', ' + now.label;
+    // Mid-sentence here, so "Since Dec 2026" reads "since Dec 2026".
+    host.textContent = now.step + ', ' + now.label.replace(/^Since /, 'since ');
   }
 
   // --- 6. The building (page 1) ----------------------------------------
