@@ -369,7 +369,7 @@ form.addEventListener('submit', async (e) => {
     });
     if (!res.ok) return;
     const data = await res.json();
-    // "0 people have signed" helps nobody; the preview store starts empty.
+    // "0 signatures" helps nobody; the preview store starts empty.
     if (!data.total) return;
     const strong = (text) => {
       const node = document.createElement('strong');
@@ -378,8 +378,10 @@ form.addEventListener('submit', async (e) => {
     };
     const orgs = (data.organisationList || []).length;
     line.textContent = '';
-    if (orgs) line.append(strong(orgs.toLocaleString('en')), ' organisations and ');
-    line.append(strong(Number(data.total).toLocaleString('en')), ' people have signed');
+    // The total already counts organisations, so they are part of it, not
+    // on top of it.
+    line.append(strong(Number(data.total).toLocaleString('en')), ' signatures');
+    if (orgs) line.append(', including ', strong(orgs.toLocaleString('en')), ' organisations');
     line.hidden = false;
   } catch (err) {
     // The line is optional; the list below reports its own failure.
