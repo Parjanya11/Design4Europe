@@ -98,10 +98,22 @@ const ORG_REPEATS = [
   'Norwich University of the Arts, Norwich, UK',
   'SUPSI design Institute',
 ];
-// Counted, but not shown by name until the sign-up is confirmed.
-const ORG_TO_CONFIRM = ['Booniq Designers', 'Creatvise Systems', 'Naturabit', 'Symbiotic Design'];
+// Neither named nor counted until the sign-up is confirmed. Spelled as on
+// the public list.
+const ORG_TO_CONFIRM = [
+  'Booniq Designers',
+  'Creatvise Systems',
+  'Escuela de Arte Cruz Novilll',
+  'Inholland University of Applied Sciences',
+  'Naturabit',
+  'NTNU',
+  'Symbiotic Design',
+  'University of Applied Sciences Trier/Germany',
+  'University of Aveiro',
+];
 
-function addOrganisationNames(list) {
+// The organisations to list as text: on the public list, without a logo.
+function organisationNames(list) {
   const seen = new Set([...ORG_REPEATS, ...ORG_TO_CONFIRM].map(plain));
   for (const { firstElementChild: img } of logoTiles) {
     for (const name of [img.alt, ...(img.dataset.signed || '').split('; ')]) seen.add(plain(name));
@@ -112,7 +124,12 @@ function addOrganisationNames(list) {
     seen.add(plain(name));
     names.push(name.replace(/[\s,]+$/, ''));
   }
-  for (const name of names.sort(byName)) {
+  return names.sort(byName);
+}
+
+function addOrganisationNames(list) {
+  const names = organisationNames(list);
+  for (const name of names) {
     const li = document.createElement('li');
     li.textContent = name;
     orgNames.appendChild(li);
@@ -494,7 +511,10 @@ form.addEventListener('submit', async (e) => {
       node.textContent = text;
       return node;
     };
-    const orgs = (data.organisationList || []).length;
+    // Counted as in the Organisations tab, so the two figures agree: the raw
+    // list holds the same organisation under several names.
+    const list = data.organisationList || [];
+    const orgs = list.length && logoTiles.length + organisationNames(list).length;
     line.textContent = '';
     // The total already counts organisations, so they are part of it, not
     // on top of it.

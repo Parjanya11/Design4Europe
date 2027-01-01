@@ -154,6 +154,7 @@ for (const width of WIDTHS) {
       const result = () => document.getElementById('orgResult').textContent;
       const logos = shown('#logoGrid > :not(#logoAsk)');
       expect('only the two fake ones without a logo should be listed as text', shown('#orgNames > *') === 2);
+      expect('the line under the hero should give the same number as the tab', document.getElementById('signedLine').textContent.includes(`including ${document.getElementById('orgCount').textContent} organisations`));
       type('akademi');
       expect('"akademi" should find the text entry, with no See all button', shown('#orgNames > *') === 1 && shown('#logoGrid > :not(#logoAsk)') === 0 && button.hidden);
       type('delft university');
