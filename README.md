@@ -105,6 +105,8 @@ It leaves alone anyone who signed as themselves and again for their institution,
    <div class="logo-tile"><img src="assets/logos/NAME.webp" alt="Organisation name" loading="lazy" /></div>
    ```
 
+Organisations on the public list **without a logo** are listed as text under the grid, automatically. When you add a logo for one, and it signed under a different name than the `alt` text, put that name in `data-signed="..."` on the image (several names: separate them with `; `). Otherwise it stays in the text list too. Repeats, and sign-ups still to be confirmed, are kept out of the text list by two short lists in `script.js` (`ORG_REPEATS`, `ORG_TO_CONFIRM`).
+
 The **banner under the hero** is only for close collaborators, associations and a selection of universities, as agreed with Hilbrand on 18 December. Each logo is written once: in the banner or in the grid, never both. The script copies the banner's logos into the grid. To move one up, cut its tile from the grid and add it to the banner as `<div class="logo-chip"><img src="..." alt="..." /></div>`, with `logo-chip wide` for long wordmarks.
 
 ### Change where the signatory lists are cut off

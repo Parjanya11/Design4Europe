@@ -26,7 +26,8 @@ navLinks.querySelectorAll('a').forEach((link) => {
 // A list taller than its .cut wrapper fades out at the bottom, with a button
 // under it that opens the rest. The heights are in styles.css. Once open, the
 // button sticks to the bottom of the screen, so a reader part-way down 700
-// names can always close the list again.
+// names can always close the list again. Returns a function that fits the cut
+// to new content: a list short enough to show whole gets no fade or button.
 function addCutoff(cut, label) {
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -53,6 +54,14 @@ function addCutoff(cut, label) {
   cut.classList.add('is-cut');
   set(false);
   cut.after(btn);
+  return (newLabel) => {
+    label = newLabel;
+    set(false);
+    cut.classList.remove('is-short');
+    const short = cut.scrollHeight - cut.clientHeight <= 1;
+    cut.classList.toggle('is-short', short);
+    btn.hidden = short;
+  };
 }
 
 // --- Organisations tab ----------------------------------------------------
@@ -60,23 +69,94 @@ function addCutoff(cut, label) {
 // in this grid. Copy the banner's into the grid and sort by name. Done before
 // the marquee setup below, which clones the banner chips.
 const logoGrid = document.getElementById('logoGrid');
-if (logoGrid) {
-  for (const img of document.querySelectorAll('.logo-banner .logo-chip img')) {
-    const tile = document.createElement('div');
-    tile.className = 'logo-tile';
-    const copy = img.cloneNode(false);
-    // Far down the page: no need to fetch until the reader gets there.
-    copy.loading = 'lazy';
-    tile.appendChild(copy);
-    logoGrid.appendChild(tile);
-  }
-  const sortKey = (tile) => tile.firstElementChild.alt.toLowerCase().replace(/^the /, '');
-  const tiles = [...logoGrid.children]
-    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'en'));
-  logoGrid.append(...tiles);
-  document.getElementById('orgCount').textContent = tiles.length;
-  addCutoff(document.getElementById('logoCut'), 'See all ' + tiles.length + ' logos');
+const orgNames = document.getElementById('orgNames');
+const orgSearch = document.getElementById('orgSearch');
+const byName = (a, b) => a.replace(/^the /i, '').localeCompare(b.replace(/^the /i, ''), 'en', { sensitivity: 'base' });
+
+for (const img of document.querySelectorAll('.logo-banner .logo-chip img')) {
+  const tile = document.createElement('div');
+  tile.className = 'logo-tile';
+  const copy = img.cloneNode(false);
+  // Far down the page: no need to fetch until the reader gets there.
+  copy.loading = 'lazy';
+  tile.appendChild(copy);
+  logoGrid.appendChild(tile);
 }
+logoGrid.append(...[...logoGrid.children]
+  .sort((a, b) => byName(a.firstElementChild.alt, b.firstElementChild.alt)));
+
+// Organisations without a logo, from the public signatory list, as text.
+// Compared on letters and digits only, so case, accents and punctuation do
+// not make one organisation look like two.
+const plain = (text) => searchable(text).replace(/[^\p{L}\p{N}]/gu, '');
+// Signed twice under different names and no logo to hang them on: these are
+// left out in favour of their other entry.
+const ORG_REPEATS = [
+  'Department of Design, Linnaeus University',
+  'Norwich University of the Arts, Norwich, UK',
+  'SUPSI design Institute',
+];
+// Counted, but not shown by name until the sign-up is confirmed.
+const ORG_TO_CONFIRM = ['Booniq Designers', 'Creatvise Systems', 'Naturabit', 'Symbiotic Design'];
+
+function addOrganisationNames(list) {
+  const seen = new Set([...ORG_REPEATS, ...ORG_TO_CONFIRM].map(plain));
+  for (const { firstElementChild: img } of logoGrid.children) {
+    for (const name of [img.alt, ...(img.dataset.signed || '').split('; ')]) seen.add(plain(name));
+  }
+  const names = [];
+  for (const { name } of list) {
+    if (!plain(name) || seen.has(plain(name))) continue;
+    seen.add(plain(name));
+    names.push(name.replace(/[\s,]+$/, ''));
+  }
+  for (const name of names.sort(byName)) {
+    const li = document.createElement('li');
+    li.textContent = name;
+    orgNames.appendChild(li);
+  }
+  document.getElementById('orgCount').textContent = logoGrid.children.length + names.length;
+  searchOrganisations();
+}
+
+// The search covers logos and names alike, and what the cut-off hides.
+// "Umea" finds "Umeå"; a logo is also found by the names it signed under.
+function searchable(text) {
+  const letters = { ø: 'o', ł: 'l', đ: 'd', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i' };
+  return text.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[øłđßæœı]/g, (c) => letters[c]);
+}
+
+const fitOrganisations = addCutoff(document.getElementById('logoCut'), '');
+
+function searchOrganisations() {
+  const query = orgSearch.value.trim();
+  const words = searchable(query).split(/\s+/).filter(Boolean);
+  const filter = (nodes, textOf) => {
+    let found = 0;
+    for (const node of nodes) {
+      const text = searchable(textOf(node));
+      node.hidden = !words.every((w) => text.includes(w));
+      if (!node.hidden) found++;
+    }
+    return found;
+  };
+  const logos = filter(logoGrid.children, ({ firstElementChild: img }) => img.alt + ' ' + (img.dataset.signed || ''));
+  const names = filter(orgNames.children, (li) => li.textContent);
+  document.getElementById('orgMore').hidden = !names;
+  logoGrid.hidden = !logos;
+
+  const total = logos + names;
+  const count = total + (total === 1 ? ' organisation' : ' organisations');
+  document.getElementById('orgResult').textContent = !query ? ''
+    : (total ? count : 'No organisations') + ' found for \u201c' + query + '\u201d';
+  fitOrganisations('See all ' + count);
+}
+orgSearch.addEventListener('input', searchOrganisations);
+orgSearch.hidden = false;
+document.getElementById('orgCount').textContent = logoGrid.children.length;
+searchOrganisations();
 
 // --- Signatory tabs -------------------------------------------------------
 // WAI-ARIA tabs: click or arrow keys switch, only the selected tab is in the
@@ -341,6 +421,8 @@ form.addEventListener('submit', async (e) => {
     });
     if (!res.ok) throw new Error('status ' + res.status);
     const data = await res.json();
+
+    addOrganisationNames(data.organisationList || []);
 
     const people = data.signatories || [];
     document.getElementById('peopleCount').textContent = num(people.length);

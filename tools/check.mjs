@@ -141,6 +141,32 @@ for (const width of WIDTHS) {
     problems.push(...lists);
   }
 
+  // Organisations without a logo are listed as text, and the search covers
+  // both, past the cut-off, whatever the accents, and resets.
+  if (pagePath === '/') {
+    const search = await page.evaluate(() => {
+      const out = [];
+      const expect = (what, ok) => { if (!ok) out.push(`organisations: ${what}`); };
+      const field = document.getElementById('orgSearch');
+      const type = (v) => { field.value = v; field.dispatchEvent(new Event('input')); };
+      const shown = (sel) => [...document.querySelectorAll(sel)].filter((n) => !n.hidden).length;
+      const button = document.querySelector('#panelOrgs .cut-more');
+      const result = () => document.getElementById('orgResult').textContent;
+      const logos = shown('#logoGrid > *');
+      expect('only the two fake ones without a logo should be listed as text', shown('#orgNames > *') === 2);
+      type('akademi');
+      expect('"akademi" should find the text entry, with no See all button', shown('#orgNames > *') === 1 && shown('#logoGrid > *') === 0 && button.hidden);
+      type('delft university');
+      expect('a logo should be found by the name it signed under', shown('#logoGrid > *') === 1);
+      type('zzzz');
+      expect('no match should say so', /^No organisations found/.test(result()));
+      type('');
+      expect('clearing should restore the list', shown('#logoGrid > *') === logos && !button.hidden && result() === '');
+      return out;
+    });
+    problems.push(...search);
+  }
+
   // The map: a cell opens the panel below its row, and only one is open.
   if (pagePath === '/in-detail') {
     const map = await page.evaluate(() => {
