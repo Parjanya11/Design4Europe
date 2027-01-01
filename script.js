@@ -6,59 +6,177 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
+const setNav = (open) => {
+  navLinks.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('open')));
+// Escape closes the open menu and hands focus back to its button.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+  setNav(false);
+  navToggle.focus();
 });
 navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  });
+  link.addEventListener('click', () => setNav(false));
 });
 
-// --- Signatory logos, second appearance -----------------------------------
-// The logo list is written once, in the banner under the hero. Copy it into
-// the Organisations tab as a grid rather than keeping a second hand-maintained
-// list. Done before the marquee setup below, which clones the banner chips.
-const logoGrid = document.getElementById('logoGrid');
-if (logoGrid) {
-  const sortKey = (img) => img.alt.toLowerCase().replace(/^the /, '');
-  const logos = [...document.querySelectorAll('.logo-banner .logo-chip img')]
-    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'en'));
-  for (const img of logos) {
-    const tile = document.createElement('div');
-    tile.className = 'logo-tile';
-    const copy = img.cloneNode(false);
-    // Far down the page: no need to fetch until the reader gets there.
-    copy.loading = 'lazy';
-    tile.appendChild(copy);
-    logoGrid.appendChild(tile);
-  }
-  document.getElementById('orgCount').textContent = logos.length;
-
-  // Phones show the first few logos and a button for the rest; the CSS
-  // hides the extra tiles below 900px only, so desktop is unchanged.
-  const LOGOS_ON_PHONE = 8;
-  if (logos.length > LOGOS_ON_PHONE) {
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'logo-more';
-    more.setAttribute('aria-controls', 'logoGrid');
-    more.setAttribute('aria-expanded', 'false');
-    const label = () => {
-      const open = logoGrid.classList.contains('is-expanded');
-      more.textContent = open ? 'Show fewer' : 'Show all ' + logos.length;
-      more.setAttribute('aria-expanded', String(open));
-    };
-    more.addEventListener('click', () => {
-      logoGrid.classList.toggle('is-expanded');
-      label();
-    });
-    label();
-    logoGrid.after(more);
-  }
+// --- Long lists, cut off --------------------------------------------------
+// A list taller than its .cut wrapper fades out at the bottom, with a button
+// under it that opens the rest. The heights are in styles.css. Once open, the
+// button sticks to the bottom of the screen, so a reader part-way down 700
+// names can always close the list again. Returns a function that fits the cut
+// to new content: a list short enough to show whole gets no fade or button.
+function addCutoff(cut, label) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cut-more';
+  btn.setAttribute('aria-controls', cut.id);
+  const set = (open) => {
+    cut.classList.toggle('is-open', open);
+    btn.textContent = open ? 'Show fewer' : label;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => {
+    const open = !cut.classList.contains('is-open');
+    set(open);
+    // Closing removes thousands of pixels above the reader: bring them back
+    // to the list instead of leaving them wherever the page lands.
+    if (!open) cut.closest('.signatories').scrollIntoView({ behavior: 'instant' });
+  });
+  // The browser's own find scrolls inside the cut list; open it then.
+  cut.addEventListener('scroll', () => {
+    if (!cut.scrollTop || cut.classList.contains('is-open')) return;
+    cut.scrollTop = 0;
+    set(true);
+  });
+  cut.classList.add('is-cut');
+  set(false);
+  cut.after(btn);
+  return (newLabel) => {
+    label = newLabel;
+    set(false);
+    cut.classList.remove('is-short');
+    const short = cut.scrollHeight - cut.clientHeight <= 1;
+    cut.classList.toggle('is-short', short);
+    btn.hidden = short;
+  };
 }
+
+// --- Organisations tab ----------------------------------------------------
+// Each logo is written once in index.html: in the banner under the hero, or
+// in this grid. Copy the banner's into the grid and sort by name. Done before
+// the marquee setup below, which clones the banner chips.
+const logoGrid = document.getElementById('logoGrid');
+const orgNames = document.getElementById('orgNames');
+const orgSearch = document.getElementById('orgSearch');
+const byName = (a, b) => a.replace(/^the /i, '').localeCompare(b.replace(/^the /i, ''), 'en', { sensitivity: 'base' });
+
+for (const img of document.querySelectorAll('.logo-banner .logo-chip img')) {
+  const tile = document.createElement('div');
+  tile.className = 'logo-tile';
+  const copy = img.cloneNode(false);
+  // Far down the page: no need to fetch until the reader gets there.
+  copy.loading = 'lazy';
+  tile.appendChild(copy);
+  logoGrid.appendChild(tile);
+}
+const logoAsk = document.getElementById('logoAsk');
+const logoTiles = [...logoGrid.children].filter((tile) => tile !== logoAsk)
+  .sort((a, b) => byName(a.firstElementChild.alt, b.firstElementChild.alt));
+logoGrid.append(...logoTiles, logoAsk);
+
+// Organisations without a logo, from the public signatory list, as text.
+// Compared on letters and digits only, so case, accents and punctuation do
+// not make one organisation look like two.
+const plain = (text) => searchable(text).replace(/[^\p{L}\p{N}]/gu, '');
+// Signed twice under different names and no logo to hang them on: these are
+// left out in favour of their other entry.
+const ORG_REPEATS = [
+  'Department of Design, Linnaeus University',
+  'Norwich University of the Arts, Norwich, UK',
+  'SUPSI design Institute',
+];
+// Neither named nor counted until the sign-up is confirmed. Spelled as on
+// the public list.
+const ORG_TO_CONFIRM = [
+  'Booniq Designers',
+  'Creatvise Systems',
+  'Escuela de Arte Cruz Novilll',
+  'Inholland University of Applied Sciences',
+  'Naturabit',
+  'NTNU',
+  'Symbiotic Design',
+  'University of Applied Sciences Trier/Germany',
+  'University of Aveiro',
+];
+
+// The organisations to list as text: on the public list, without a logo.
+function organisationNames(list) {
+  const seen = new Set([...ORG_REPEATS, ...ORG_TO_CONFIRM].map(plain));
+  for (const { firstElementChild: img } of logoTiles) {
+    for (const name of [img.alt, ...(img.dataset.signed || '').split('; ')]) seen.add(plain(name));
+  }
+  const names = [];
+  for (const { name } of list) {
+    if (!plain(name) || seen.has(plain(name))) continue;
+    seen.add(plain(name));
+    names.push(name.replace(/[\s,]+$/, ''));
+  }
+  return names.sort(byName);
+}
+
+function addOrganisationNames(list) {
+  const names = organisationNames(list);
+  for (const name of names) {
+    const li = document.createElement('li');
+    li.textContent = name;
+    orgNames.appendChild(li);
+  }
+  document.getElementById('orgCount').textContent = logoTiles.length + names.length;
+  searchOrganisations();
+}
+
+// The search covers logos and names alike, and what the cut-off hides.
+// "Umea" finds "Umeå"; a logo is also found by the names it signed under.
+function searchable(text) {
+  const letters = { ø: 'o', ł: 'l', đ: 'd', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i' };
+  return text.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[øłđßæœı]/g, (c) => letters[c]);
+}
+
+const fitOrganisations = addCutoff(document.getElementById('logoCut'), '');
+
+function searchOrganisations() {
+  const query = orgSearch.value.trim();
+  const words = searchable(query).split(/\s+/).filter(Boolean);
+  const filter = (nodes, textOf) => {
+    let found = 0;
+    for (const node of nodes) {
+      const text = searchable(textOf(node));
+      node.hidden = !words.every((w) => text.includes(w));
+      if (!node.hidden) found++;
+    }
+    return found;
+  };
+  const logos = filter(logoTiles, ({ firstElementChild: img }) => img.alt + ' ' + (img.dataset.signed || ''));
+  const names = filter(orgNames.children, (li) => li.textContent);
+  document.getElementById('orgMore').hidden = !names;
+  // Only text found: drop the logo invitation too, so the answer comes first.
+  logoGrid.hidden = !logos && names > 0;
+
+  const total = logos + names;
+  const count = total + (total === 1 ? ' organisation' : ' organisations');
+  document.getElementById('orgResult').textContent = !query ? ''
+    : (total ? count : 'No organisations') + ' found for \u201c' + query + '\u201d';
+  fitOrganisations('See all ' + count);
+}
+orgSearch.addEventListener('input', searchOrganisations);
+orgSearch.hidden = false;
+document.getElementById('orgCount').textContent = logoTiles.length;
+searchOrganisations();
 
 // --- Signatory tabs -------------------------------------------------------
 // WAI-ARIA tabs: click or arrow keys switch, only the selected tab is in the
@@ -88,20 +206,36 @@ sigTabs.forEach((tab, i) => {
 });
 
 // --- Seamless logo marquee ----------------------------------------------
-// Duplicate each row so the -50% keyframe loops without a visible jump.
+// Duplicate each row so the -50% keyframe loops without a visible jump. A
+// short row is first repeated until it is wider than any likely screen, or
+// the loop would show a gap at its end.
 // Clones are marked aria-hidden: they exist only to make the loop seamless,
 // and without this a screen reader would announce every logo twice per row.
 // Duration follows the row's length, so every row moves at the same speed
 // however many logos it holds.
 const MARQUEE_PX_PER_SECOND = 60;
+const MARQUEE_MIN_LOOP_PX = 3900;
 document.querySelectorAll('.marquee-track').forEach((track) => {
-  [...track.children].forEach((chip) => {
-    const clone = chip.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
-  });
+  const chips = [...track.children];
+  const repeats = 2 * Math.ceil(MARQUEE_MIN_LOOP_PX / track.scrollWidth);
+  for (let i = 1; i < repeats; i++) {
+    chips.forEach((chip) => {
+      const clone = chip.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+  }
   const loopWidth = track.scrollWidth / 2;
   track.style.animationDuration = (loopWidth / MARQUEE_PX_PER_SECOND).toFixed(1) + 's';
+});
+
+// Moving content needs a way to stop it that works without a mouse
+// (WCAG 2.2.2). styles.css hides the button when motion is reduced.
+const marqueePause = document.getElementById('marqueePause');
+marqueePause.hidden = false;
+marqueePause.addEventListener('click', () => {
+  const paused = marqueePause.parentElement.classList.toggle('is-paused');
+  marqueePause.textContent = paused ? 'Play logos' : 'Pause logos';
 });
 
 // --- Category "Other" free-text field -----------------------------------
@@ -317,6 +451,8 @@ form.addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error('status ' + res.status);
     const data = await res.json();
 
+    addOrganisationNames(data.organisationList || []);
+
     const people = data.signatories || [];
     document.getElementById('peopleCount').textContent = num(people.length);
 
@@ -336,6 +472,10 @@ form.addEventListener('submit', async (e) => {
       frag.appendChild(entry);
     }
     listEl.appendChild(frag);
+    // A short list (a preview's, for one) needs no cut.
+    if (people.length > 24) {
+      addCutoff(document.getElementById('peopleCut'), 'See all ' + num(people.length) + ' individuals');
+    }
 
     // Account for people who signed but asked not to be named, so the
     // headline total is not contradicted by a shorter list beneath it.
@@ -364,17 +504,22 @@ form.addEventListener('submit', async (e) => {
     });
     if (!res.ok) return;
     const data = await res.json();
-    // "0 people have signed" helps nobody; the preview store starts empty.
+    // "0 signatures" helps nobody; the preview store starts empty.
     if (!data.total) return;
     const strong = (text) => {
       const node = document.createElement('strong');
       node.textContent = text;
       return node;
     };
-    const orgs = (data.organisationList || []).length;
+    // Counted as in the Organisations tab, so the two figures agree: the raw
+    // list holds the same organisation under several names.
+    const list = data.organisationList || [];
+    const orgs = list.length && logoTiles.length + organisationNames(list).length;
     line.textContent = '';
-    if (orgs) line.append(strong(orgs.toLocaleString('en')), ' organisations and ');
-    line.append(strong(Number(data.total).toLocaleString('en')), ' people have signed');
+    // The total already counts organisations, so they are part of it, not
+    // on top of it.
+    line.append(strong(Number(data.total).toLocaleString('en')), ' signatures');
+    if (orgs) line.append(', including ', strong(orgs.toLocaleString('en')), ' organisations');
     line.hidden = false;
   } catch (err) {
     // The line is optional; the list below reports its own failure.

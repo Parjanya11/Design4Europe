@@ -208,7 +208,7 @@ a { color: inherit; }
    SIGNATORY LOGO BANNER (reuses the marquee component)
    ================================================================= */
 .logo-banner { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
-.logo-banner .marquee { padding: 26px 0; }
+.logo-banner .marquee { padding: 24px 0 16px; }
 
 /* =================================================================
    DIVIDER
@@ -788,8 +788,18 @@ a { color: inherit; }
 }
 /* 26s is only the fallback: script.js sets each row's duration from its
    length, so long and short rows move at the same speed. */
-.marquee-track { display: flex; gap: 36px; width: max-content; animation: dfe-marquee 26s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+/* The end padding equals the gap, so half the track is exactly one loop.
+   Same gap between rows (.logo-banner .marquee), so the cards sit evenly. */
+.marquee-track { display: flex; gap: 16px; padding-right: 16px; width: max-content; animation: dfe-marquee 26s linear infinite; }
+.marquee:hover .marquee-track, .is-paused .marquee-track { animation-play-state: paused; }
+.marquee-pause {
+  display: block; margin: -4px auto 12px; padding: 8px 14px; min-height: 36px; cursor: pointer;
+  background: none; border: 0; border-radius: 6px;
+  font: 500 13px var(--body); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.marquee-pause:hover { color: var(--ink); }
+.marquee-pause:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 0; }
+.marquee-pause[hidden] { display: none; }
 .logo-chip {
   flex: none; width: 150px; height: 70px; background: #fff;
   border: 1px solid var(--line); border-radius: 8px;
@@ -818,7 +828,13 @@ a { color: inherit; }
 .logo-banner .marquee + .marquee { padding-top: 0; }
 
 @keyframes dfe-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+/* No animation: let the row be scrolled by hand, and drop the copies. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-pause { display: none; }
+  .marquee-track [aria-hidden="true"] { display: none; }
+}
 
 /* =================================================================
    SIGNATORIES: organisation logos and individuals, in two tabs
@@ -860,18 +876,80 @@ a { color: inherit; }
   .logo-tile { padding: 12px 14px; }
   .sig-tab { padding: 11px 14px; letter-spacing: .08em; }
 }
-/* "Show all" for the logo grid: phones only (script.js adds it). */
-.logo-more { display: none; }
+/* The invitation that ends the grid: dashed, so it doesn't read as a logo. */
+.logo-ask {
+  flex-direction: column; gap: 6px; text-align: center; text-wrap: balance; text-decoration: none;
+  border: 1.5px dashed #8796b8; background: none;
+  font: 600 15px/1.35 var(--body); color: var(--ink);
+}
+.logo-ask-mail { font-weight: 400; font-size: 13.5px; text-decoration: underline; text-underline-offset: 2px; }
+.logo-ask:hover { background: #fff; border-color: var(--ink); }
+.logo-ask:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .logo-ask { padding: 8px 6px; gap: 3px; font-size: 13px; line-height: 1.25; }
+  .logo-ask-mail { font-size: 12px; }
+}
+/* Organisations without a logo, as text under the grid. */
+.org-more { margin-top: 30px; }
+.org-more-title { margin: 0 0 14px; font: 600 12.5px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.org-names { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 12px; }
+/* Columns share the grid's gap, so names line up with the tiles above. */
+.org-names li { break-inside: avoid; margin: 0 0 11px; padding-right: 16px; font: 500 14px/1.4 var(--body); color: var(--ink); overflow-wrap: break-word; }
+@media (max-width: 1000px) { .org-names { columns: 3; } }
+@media (max-width: 760px) { .org-names { columns: 2; column-gap: 10px; } }
+
+/* 16px: anything smaller makes iPhones zoom in on the field. */
+.org-search {
+  display: block; width: 100%; max-width: 420px; height: 46px; margin: 0 0 18px; padding: 0 14px;
+  font: 400 16px var(--body); color: var(--ink); background: #fff;
+  border: 1px solid #8796b8; border-radius: 6px; -webkit-appearance: none; appearance: none;
+}
+.org-search::placeholder { color: var(--ink-2); opacity: 1; }
+.org-search:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.org-result { margin: 0 0 16px; font: 400 14.5px/1.5 var(--body); color: var(--ink-2); overflow-wrap: anywhere; }
+.org-result:empty { display: none; }
+.org-search[hidden], .logo-grid[hidden], .logo-tile[hidden], .cut-more[hidden] { display: none; }
+@media (max-width: 760px) { .org-search { max-width: none; } }
+
+/* Both lists are cut off with a fade and a "See all" button (script.js adds
+   the button and .is-cut). The logo cut is measured in rows: a tile is half
+   as tall as it is wide, and 100cqw is the width of the panel. --rows is a
+   fraction, so the last row visibly carries on under the fade. */
+.sig-panel { container-type: inline-size; }
+.cut.is-cut:not(.is-open, .is-short) {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 190px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 190px), transparent);
+}
+.cut-logos {
+  --cols: 4; --gap: 12px; --rows: 5.7;
+  --tile: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) / 2);
+}
+.cut-logos.is-cut:not(.is-open, .is-short) { max-height: calc(var(--rows) * (var(--tile) + var(--gap))); }
+.cut-people.is-cut:not(.is-open, .is-short) { max-height: 720px; }
+.cut-more {
+  display: flex; align-items: center; justify-content: center;
+  width: max-content; min-width: 260px; min-height: 46px; padding: 0 22px;
+  margin: 10px auto 0; cursor: pointer; position: relative;
+  background: #fff; border: 1.5px solid var(--ink); border-radius: 6px;
+  font: 600 14px var(--body); color: var(--ink);
+}
+.cut-more:hover { background: var(--ink); color: #fff; }
+.cut-more:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.cut.is-open + .cut-more { position: sticky; bottom: 16px; margin-top: 20px; box-shadow: 0 6px 20px rgba(4, 21, 74, .16); }
+@media (max-width: 1000px) { .cut-logos { --cols: 3; } }
 @media (max-width: 899.98px) {
-  .logo-grid:not(.is-expanded) .logo-tile:nth-child(n+9) { display: none; }
-  .logo-more {
-    display: flex; align-items: center; justify-content: center;
-    width: 100%; min-height: 44px; margin-top: 12px; cursor: pointer;
-    background: #fff; border: 1px solid #c9d3e6; border-radius: 6px;
-    font: 600 14px var(--body); color: var(--ink);
+  /* Clear of the fixed "Add your signature" bar. */
+  .cut.is-open + .cut-more { bottom: 64px; }
+}
+@media (max-width: 760px) {
+  .cut-logos { --cols: 2; --gap: 10px; --rows: 4.7; }
+  .cut-people.is-cut:not(.is-open, .is-short) { max-height: 560px; }
+  .cut.is-cut:not(.is-open, .is-short) {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 130px), transparent);
   }
-  .logo-more:hover { border-color: var(--ink); }
-  .logo-more:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  .cut-more { width: 100%; }
 }
 /* Phones: the two tabs split the width, tighter, so both fit at 360px. */
 @media (max-width: 460px) {
@@ -948,15 +1026,19 @@ a { color: inherit; }
   .nav-links {
     position: absolute; top: 79px; left: 0; right: 0; background: #fff;
     flex-direction: column; gap: 0; align-items: stretch;
-    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+    max-height: 0; overflow: hidden;
+    /* Hidden, not just squashed: keeps the closed menu's links out of the
+       tab order and away from screen readers. */
+    visibility: hidden; transition: max-height .3s ease, visibility .3s;
     border-top: 1px solid var(--line);
   }
-  .nav-links.open { max-height: 380px; }
+  .nav-links.open { max-height: 380px; visibility: visible; }
   .nav-links a { padding: 15px var(--pad); border-top: 1px solid var(--line); }
   .btn-sign { border-radius: 0; text-align: center; }
   .logo-banner-inner { gap: 16px 28px; padding-top: 20px; padding-bottom: 20px; }
   .logo-banner-list { gap: 16px 28px; }
-  .logo-banner .marquee { padding: 20px 0; }
+  .logo-banner .marquee { padding: 20px 0 12px; }
+  .marquee-track { gap: 12px; padding-right: 12px; }
   .hero-watermark { font-size: 150px; right: -20px; top: 0; }
   .hero-title { font-size: 40px; }
   .hero-sub { font-size: 18px; }
@@ -1020,53 +1102,6 @@ a { color: inherit; }
 .now-line:hover .now-step { text-decoration: underline; }
 .now-line:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -4px; }
 
-/* What is FP10? Text beside the building on desktop, stacked on phones. */
-.fp10 { background: #fff; }
-.fp10 .container { padding-top: 60px; padding-bottom: 60px; }
-.fp10-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: center; }
-.fp10 .section-title { margin-bottom: 18px; }
-.fp10-lead { font: 400 18px/1.55 var(--body); color: var(--ink); margin: 0 0 22px; max-width: 46ch; }
-.fp10-key { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 24px; max-width: 46ch; font: 400 15px/1.55 var(--body); color: var(--ink-2); }
-.fp10-key-swatch { width: 14px; height: 14px; flex: none; margin-top: 4px; border-radius: 2px; background: var(--accent); }
-
-/* The building: roof, beam, four pillars, base. Pillar II is the widest
-   and holds the 11 window cells, coloured by state. */
-.bd { margin: 0; display: flex; flex-direction: column; }
-.bd-roof {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  background: var(--navy); color: #fff; padding: 12px 14px; border-radius: 6px 6px 0 0;
-}
-.bd-roof-name { font: 800 22px var(--display); }
-.bd-roof-years { font: 600 13px var(--body); color: var(--on-navy); }
-.bd-beam { height: 6px; background: #1c2b63; }
-.bd-pillars {
-  display: grid; grid-template-columns: 80px minmax(0, 1fr) 80px 80px; gap: 10px;
-  padding: 12px 10px 0; background: var(--bg-soft);
-}
-.bd-pillar {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-  min-width: 0; min-height: 260px; padding: 9px 7px;
-  background: var(--bg-blue); border: 1px solid #c9d3e6;
-}
-.bd-id { font: 700 14px var(--body); color: var(--ink); }
-.bd-name { font: 400 11px/1.25 var(--body); color: var(--ink-2); overflow-wrap: break-word; hyphens: auto; }
-.bd-key { justify-content: flex-start; padding: 9px; background: var(--blue); border-color: var(--blue); }
-.bd-key .bd-id, .bd-key .bd-name { color: #fff; }
-.bd-key .bd-name { margin-top: auto; }
-.bd-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
-.bd-cells-h { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2px; }
-.bd-cell { height: 26px; border-radius: 2px; }
-.bd-cells-h .bd-cell { height: 20px; }
-.bd-vertical { background: var(--vert-soft); }
-.bd-horizontal { background: rgba(214,231,251,.35); border: 2px solid var(--horiz); }
-.bd-unmarked { background: rgba(255,255,255,.16); }
-.bd-base {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 0 0 6px 6px;
-  font: 600 13px var(--body);
-}
-.bd-base-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5a3d; flex: none; }
-
 /* The stakes, cut to one line on navy. */
 .stakes-line { background: var(--navy); }
 .stakes-line .container { padding-top: 56px; padding-bottom: 58px; }
@@ -1100,8 +1135,6 @@ a { color: inherit; }
 .sign-bar { display: none; }
 
 @media (max-width: 899.98px) {
-  .fp10-grid { grid-template-columns: 1fr; gap: 28px; }
-  .bd { max-width: 520px; }
   /* The campaign mark is decoration; on a phone it only pushes the
      content down, so it is left out below this width. */
   .page-home .ask-logo { display: none; }
@@ -1137,20 +1170,6 @@ a { color: inherit; }
   }
   .nav-sign-m:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .now-text { flex-direction: column; gap: 2px; }
-  .fp10 .container { padding-top: 44px; padding-bottom: 44px; }
-  .fp10-lead { font-size: 16.5px; }
-  .bd-pillars { grid-template-columns: 58px minmax(0, 1fr) 58px 58px; gap: 8px; padding: 10px 6px 0; }
-  .bd-pillar { min-height: 196px; padding: 8px 6px; }
-  /* The narrow pillars are too slim for their names across; set them
-     up the column instead, as lettering on a pillar would be. */
-  .bd-pillar:not(.bd-key) .bd-name {
-    writing-mode: vertical-rl; transform: rotate(180deg);
-    align-self: center; white-space: nowrap; overflow-wrap: normal;
-  }
-  .bd-key { padding: 8px; }
-  .bd-cell { height: 18px; }
-  .bd-cells-h .bd-cell { height: 14px; }
-  .bd-cells { gap: 4px; }
   .stakes-line .container { padding-top: 40px; padding-bottom: 42px; }
   .stakes-line-text, .stakes-line-punch { font-size: 24px; }
   /* Stats two by two, as in the phone design. */
