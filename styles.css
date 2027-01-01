@@ -208,7 +208,7 @@ a { color: inherit; }
    SIGNATORY LOGO BANNER (reuses the marquee component)
    ================================================================= */
 .logo-banner { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
-.logo-banner .marquee { padding: 26px 0; }
+.logo-banner .marquee { padding: 24px 0 16px; }
 
 /* =================================================================
    DIVIDER
@@ -788,10 +788,12 @@ a { color: inherit; }
 }
 /* 26s is only the fallback: script.js sets each row's duration from its
    length, so long and short rows move at the same speed. */
-.marquee-track { display: flex; gap: 36px; width: max-content; animation: dfe-marquee 26s linear infinite; }
+/* The end padding equals the gap, so half the track is exactly one loop.
+   Same gap between rows (.logo-banner .marquee), so the cards sit evenly. */
+.marquee-track { display: flex; gap: 16px; padding-right: 16px; width: max-content; animation: dfe-marquee 26s linear infinite; }
 .marquee:hover .marquee-track, .is-paused .marquee-track { animation-play-state: paused; }
 .marquee-pause {
-  display: block; margin: -10px auto 14px; padding: 8px 14px; min-height: 36px; cursor: pointer;
+  display: block; margin: -4px auto 12px; padding: 8px 14px; min-height: 36px; cursor: pointer;
   background: none; border: 0; border-radius: 6px;
   font: 500 13px var(--body); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
 }
@@ -876,7 +878,7 @@ a { color: inherit; }
 }
 /* The invitation that ends the grid: dashed, so it doesn't read as a logo. */
 .logo-ask {
-  flex-direction: column; gap: 6px; text-align: center; text-decoration: none;
+  flex-direction: column; gap: 6px; text-align: center; text-wrap: balance; text-decoration: none;
   border: 1.5px dashed #8796b8; background: none;
   font: 600 15px/1.35 var(--body); color: var(--ink);
 }
@@ -890,10 +892,11 @@ a { color: inherit; }
 /* Organisations without a logo, as text under the grid. */
 .org-more { margin-top: 30px; }
 .org-more-title { margin: 0 0 14px; font: 600 12.5px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-.org-names { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 36px; }
-.org-names li { break-inside: avoid; margin: 0 0 11px; font: 500 14px/1.4 var(--body); color: var(--ink); overflow-wrap: break-word; }
-@media (max-width: 1000px) { .org-names { columns: 3; column-gap: 28px; } }
-@media (max-width: 760px) { .org-names { columns: 2; column-gap: 20px; } }
+.org-names { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 12px; }
+/* Columns share the grid's gap, so names line up with the tiles above. */
+.org-names li { break-inside: avoid; margin: 0 0 11px; padding-right: 16px; font: 500 14px/1.4 var(--body); color: var(--ink); overflow-wrap: break-word; }
+@media (max-width: 1000px) { .org-names { columns: 3; } }
+@media (max-width: 760px) { .org-names { columns: 2; column-gap: 10px; } }
 
 /* 16px: anything smaller makes iPhones zoom in on the field. */
 .org-search {
@@ -1034,7 +1037,8 @@ a { color: inherit; }
   .btn-sign { border-radius: 0; text-align: center; }
   .logo-banner-inner { gap: 16px 28px; padding-top: 20px; padding-bottom: 20px; }
   .logo-banner-list { gap: 16px 28px; }
-  .logo-banner .marquee { padding: 20px 0; }
+  .logo-banner .marquee { padding: 20px 0 12px; }
+  .marquee-track { gap: 12px; padding-right: 12px; }
   .hero-watermark { font-size: 150px; right: -20px; top: 0; }
   .hero-title { font-size: 40px; }
   .hero-sub { font-size: 18px; }
