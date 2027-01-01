@@ -12,9 +12,6 @@ const FP10 = {
   // Shown on the In detail page as "Updated ...".
   lastUpdated: '2026-12-19',
 
-  // The building on page 1: roof and base labels.
-  programme: { name: 'FP10', years: '2028\u20132034', status: 'Being negotiated now' },
-
   // TODO: confirm with Jeroen. Deck says €154B but the pillar sum is €175B
   // (44.1 + 75.8 + 38.8 + 16.3). Deliberately NOT rendered anywhere until
   // the figures are reconciled.
@@ -89,7 +86,7 @@ const FP10 = {
       summary: 'Four Competitiveness windows, four Society windows, a Horizontal window and Fast Track to Innovation',
       expanded: true,
       // Its windows are FP10.pillarTwo.cells, below: one list for the
-      // structure map, the building on page 1 and the map in section C.
+      // structure map, the roles picture and the map in section C.
       windowsFrom: 'pillarTwo',
       extra: [{ name: 'Fast Track to Innovation' }],
     },
@@ -194,7 +191,7 @@ const FP10 = {
   ],
 
   // --- Pillar II, window by window --------------------------------------
-  // One entry per window. Both the building on page 1 and the map in
+  // One entry per window. Both the roles picture on page 1 and the map in
   // section C of the In detail page are drawn from this list, so the two
   // pictures can never disagree.
   //
@@ -764,10 +761,7 @@ const FP10 = {
     host.textContent = now.step + ', ' + now.label.replace(/^Since /, 'since ');
   }
 
-  // --- 6. The building (page 1) ----------------------------------------
-  // FP10 drawn as a building: roof, four pillars, base. Pillar II holds
-  // its windows as small cells, coloured by state. The figure is one
-  // image to assistive tech, described by a generated aria-label.
+  // --- 6. Pillar II's windows, shared by the sections below --------------
   const cellsFor = (group) => FP10.pillarTwo.cells.filter((c) => c.pillarGroup === group);
   // A window's state label, from Jeroen's legend.
   const stateLabel = (key) => (FP10.designLegend.find((l) => l.key === key) || FP10.unmarked).label;
@@ -782,49 +776,6 @@ const FP10 = {
     });
     return out;
   };
-
-  function renderBuilding() {
-    const host = document.getElementById('fp10Building');
-    if (!host) return;
-    const P = FP10.programme;
-    const count = (k) => FP10.pillarTwo.cells.filter((c) => c.state === k).length;
-    const total = FP10.pillarTwo.cells.length;
-
-    host.setAttribute('role', 'img');
-    host.setAttribute('aria-label',
-      'FP10 drawn as a building: a roof marked ' + P.years.replace('–', ' to ') +
-      ', four pillars with Pillar II, Competitiveness and Society, widest and highlighted, and a base reading ' +
-      P.status.toLowerCase() + '. Inside Pillar II are its ' + total + ' windows: ' + count('vertical') +
-      ' are green, where design research has a place of its own, and ' + count('horizontal') +
-      ' are light blue, where design is applied to the window\u2019s sector.');
-
-    const roof = el('div', 'bd-roof');
-    roof.appendChild(el('span', 'bd-roof-name', P.name));
-    roof.appendChild(el('span', 'bd-roof-years', P.years));
-
-    const pillars = el('div', 'bd-pillars');
-    FP10.pillars.forEach((p) => {
-      const col = el('div', 'bd-pillar' + (p.id === 'II' ? ' bd-key' : ''));
-      col.appendChild(el('b', 'bd-id', p.id));
-      if (p.id === 'II') {
-        const pairs = el('div', 'bd-cells');
-        pairedCells().forEach((c) => pairs.appendChild(el('span', 'bd-cell bd-' + c.state)));
-        const horiz = el('div', 'bd-cells bd-cells-h');
-        cellsFor('horizontal').forEach((c) => horiz.appendChild(el('span', 'bd-cell bd-' + c.state)));
-        col.appendChild(pairs);
-        col.appendChild(horiz);
-      }
-      col.appendChild(el('span', 'bd-name', p.name));
-      pillars.appendChild(col);
-    });
-
-    const base = el('div', 'bd-base');
-    base.appendChild(el('span', 'bd-base-dot'));
-    base.appendChild(document.createTextNode(P.status));
-
-    host.textContent = '';
-    host.append(roof, el('div', 'bd-beam'), pillars, base);
-  }
 
   // --- 8. Pillar II map (In detail, section C) ----------------------------
   // Competitiveness | Society in rows I-IV, then the Horizontal window as
@@ -1012,7 +963,6 @@ const FP10 = {
     renderStructure();
     renderThemes();
     renderNow();
-    renderBuilding();
     renderLegend();
     renderMap();
     renderAllQuotes();
