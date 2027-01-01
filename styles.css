@@ -789,7 +789,15 @@ a { color: inherit; }
 /* 26s is only the fallback: script.js sets each row's duration from its
    length, so long and short rows move at the same speed. */
 .marquee-track { display: flex; gap: 36px; width: max-content; animation: dfe-marquee 26s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track, .is-paused .marquee-track { animation-play-state: paused; }
+.marquee-pause {
+  display: block; margin: -10px auto 14px; padding: 8px 14px; min-height: 36px; cursor: pointer;
+  background: none; border: 0; border-radius: 6px;
+  font: 500 13px var(--body); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.marquee-pause:hover { color: var(--ink); }
+.marquee-pause:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 0; }
+.marquee-pause[hidden] { display: none; }
 .logo-chip {
   flex: none; width: 150px; height: 70px; background: #fff;
   border: 1px solid var(--line); border-radius: 8px;
@@ -822,6 +830,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .marquee { overflow-x: auto; }
   .marquee-track { animation: none; }
+  .marquee-pause { display: none; }
   .marquee-track [aria-hidden="true"] { display: none; }
 }
 

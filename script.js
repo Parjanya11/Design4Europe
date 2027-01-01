@@ -212,6 +212,15 @@ document.querySelectorAll('.marquee-track').forEach((track) => {
   track.style.animationDuration = (loopWidth / MARQUEE_PX_PER_SECOND).toFixed(1) + 's';
 });
 
+// Moving content needs a way to stop it that works without a mouse
+// (WCAG 2.2.2). styles.css hides the button when motion is reduced.
+const marqueePause = document.getElementById('marqueePause');
+marqueePause.hidden = false;
+marqueePause.addEventListener('click', () => {
+  const paused = marqueePause.parentElement.classList.toggle('is-paused');
+  marqueePause.textContent = paused ? 'Play logos' : 'Pause logos';
+});
+
 // --- Category "Other" free-text field -----------------------------------
 // Visible and required only while "Other" is selected. Disabled otherwise,
 // so browsers skip its validation and leave it out of the submission.
