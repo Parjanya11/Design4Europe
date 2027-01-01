@@ -948,10 +948,13 @@ a { color: inherit; }
   .nav-links {
     position: absolute; top: 79px; left: 0; right: 0; background: #fff;
     flex-direction: column; gap: 0; align-items: stretch;
-    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+    max-height: 0; overflow: hidden;
+    /* Hidden, not just squashed: keeps the closed menu's links out of the
+       tab order and away from screen readers. */
+    visibility: hidden; transition: max-height .3s ease, visibility .3s;
     border-top: 1px solid var(--line);
   }
-  .nav-links.open { max-height: 380px; }
+  .nav-links.open { max-height: 380px; visibility: visible; }
   .nav-links a { padding: 15px var(--pad); border-top: 1px solid var(--line); }
   .btn-sign { border-radius: 0; text-align: center; }
   .logo-banner-inner { gap: 16px 28px; padding-top: 20px; padding-bottom: 20px; }

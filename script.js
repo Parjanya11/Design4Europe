@@ -6,15 +6,20 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
+const setNav = (open) => {
+  navLinks.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+navToggle.addEventListener('click', () => setNav(!navLinks.classList.contains('open')));
+// Escape closes the open menu and hands focus back to its button.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+  setNav(false);
+  navToggle.focus();
 });
 navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  });
+  link.addEventListener('click', () => setNav(false));
 });
 
 // --- Signatory logos, second appearance -----------------------------------

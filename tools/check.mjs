@@ -11,7 +11,8 @@
 //     baseline. Known issues waiting on a design decision live in
 //     axe-baseline.json; anything new fails the run.
 // Also: /docs/* answers 404, a Pillar II map cell opens its quotes, and
-// on phones the sign bar appears and hides where it should.
+// on phones the sign bar appears and hides where it should, and the menu
+// opens, closes on Escape and is out of the tab order while closed.
 // Full-page screenshots are written to tools/out/ for a visual pass.
 
 import { chromium } from 'playwright';
@@ -96,6 +97,22 @@ for (const width of WIDTHS) {
     await page.evaluate(() => window.scrollTo(0, 0));
     if (atTop !== 'hidden' || midPage !== 'visible' || atForm !== 'hidden') {
       problems.push(`sign bar: top ${atTop}, mid-page ${midPage}, at the form ${atForm}`);
+    }
+  }
+
+  // Phones: the closed menu is out of the tab order; Escape closes it.
+  if (pagePath === '/' && width < 760) {
+    const menu = async () => page.evaluate(() => {
+      const shown = getComputedStyle(document.getElementById('navLinks')).visibility === 'visible';
+      return `${shown ? 'shown' : 'hidden'}, aria-expanded ${document.getElementById('navToggle').getAttribute('aria-expanded')}`;
+    });
+    const closed = await menu();
+    await page.click('#navToggle'); await page.waitForTimeout(400);
+    const open = await menu();
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    const escaped = await menu();
+    if (closed !== 'hidden, aria-expanded false' || open !== 'shown, aria-expanded true' || escaped !== closed) {
+      problems.push(`menu: closed [${closed}], open [${open}], after Escape [${escaped}]`);
     }
   }
 
