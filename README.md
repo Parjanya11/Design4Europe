@@ -100,7 +100,7 @@ It leaves alone anyone who signed as themselves and again for their institution,
 2. Look for a cleaner official file, ideally an SVG: view the source of the organisation's site and search for "logo", or try Wikimedia Commons. Only use it if it's the same design as the one you were sent.
 3. Add an entry to `tools/logo-sources.json`: `url` for a web file, or `supplied` with the inbox filename if there's no web version. The `note` field records why.
 4. In `tools/`, run `npm run logos:fetch -- SLUG`, then `npm run logos`. The first downloads the file or trims the supplied one into `assets/source/logos/`. It refuses SVGs with scripts or external references and rejects logos that render blank on white. It also writes a review sheet to `tools/out/logo-sheet.png`. Check that sheet before going on. The second writes the resized WebP to `assets/logos/`.
-5. Paste the line that `logos:fetch` prints into the **Organisations grid** (`#logoGrid`) in `index.html`. Order doesn't matter: `script.js` sorts the grid by name, and the count follows.
+5. Paste the line that `logos:fetch` prints into the **Organisations grid** (`#logoGrid`) in `index.html`. Order doesn't matter: `script.js` sorts the grid by name, and the count follows. The "Want to see your logo here?" tile (`#logoAsk`) always stays last and is not counted.
    ```html
    <div class="logo-tile"><img src="assets/logos/NAME.webp" alt="Organisation name" loading="lazy" /></div>
    ```

@@ -82,8 +82,10 @@ for (const img of document.querySelectorAll('.logo-banner .logo-chip img')) {
   tile.appendChild(copy);
   logoGrid.appendChild(tile);
 }
-logoGrid.append(...[...logoGrid.children]
-  .sort((a, b) => byName(a.firstElementChild.alt, b.firstElementChild.alt)));
+const logoAsk = document.getElementById('logoAsk');
+const logoTiles = [...logoGrid.children].filter((tile) => tile !== logoAsk)
+  .sort((a, b) => byName(a.firstElementChild.alt, b.firstElementChild.alt));
+logoGrid.append(...logoTiles, logoAsk);
 
 // Organisations without a logo, from the public signatory list, as text.
 // Compared on letters and digits only, so case, accents and punctuation do
@@ -101,7 +103,7 @@ const ORG_TO_CONFIRM = ['Booniq Designers', 'Creatvise Systems', 'Naturabit', 'S
 
 function addOrganisationNames(list) {
   const seen = new Set([...ORG_REPEATS, ...ORG_TO_CONFIRM].map(plain));
-  for (const { firstElementChild: img } of logoGrid.children) {
+  for (const { firstElementChild: img } of logoTiles) {
     for (const name of [img.alt, ...(img.dataset.signed || '').split('; ')]) seen.add(plain(name));
   }
   const names = [];
@@ -115,7 +117,7 @@ function addOrganisationNames(list) {
     li.textContent = name;
     orgNames.appendChild(li);
   }
-  document.getElementById('orgCount').textContent = logoGrid.children.length + names.length;
+  document.getElementById('orgCount').textContent = logoTiles.length + names.length;
   searchOrganisations();
 }
 
@@ -142,10 +144,11 @@ function searchOrganisations() {
     }
     return found;
   };
-  const logos = filter(logoGrid.children, ({ firstElementChild: img }) => img.alt + ' ' + (img.dataset.signed || ''));
+  const logos = filter(logoTiles, ({ firstElementChild: img }) => img.alt + ' ' + (img.dataset.signed || ''));
   const names = filter(orgNames.children, (li) => li.textContent);
   document.getElementById('orgMore').hidden = !names;
-  logoGrid.hidden = !logos;
+  // Only text found: drop the logo invitation too, so the answer comes first.
+  logoGrid.hidden = !logos && names > 0;
 
   const total = logos + names;
   const count = total + (total === 1 ? ' organisation' : ' organisations');
@@ -155,7 +158,7 @@ function searchOrganisations() {
 }
 orgSearch.addEventListener('input', searchOrganisations);
 orgSearch.hidden = false;
-document.getElementById('orgCount').textContent = logoGrid.children.length;
+document.getElementById('orgCount').textContent = logoTiles.length;
 searchOrganisations();
 
 // --- Signatory tabs -------------------------------------------------------
