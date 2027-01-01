@@ -10,7 +10,7 @@
 
 const FP10 = {
   // Shown on the In detail page as "Updated ...".
-  lastUpdated: '2026-12-19',
+  lastUpdated: '2027-01-01',
 
   // TODO: confirm with Jeroen. Deck says €154B but the pillar sum is €175B
   // (44.1 + 75.8 + 38.8 + 16.3). Deliberately NOT rendered anywhere until
@@ -31,18 +31,18 @@ const FP10 = {
     { date: '2026-11-10', label: '10 Nov 2026', step: 'ITRE committee votes on compromise amendment', actor: 'European Parliament' },
     { date: '2026-11-25', label: '25 Nov 2026', step: 'Parliament plenary vote', actor: 'European Parliament' },
     { date: '2026-11-26', ends: '2026-11-27', label: '26–27 Nov 2026', step: 'EU heads of government meet', actor: 'European Council' },
-    // 2 Dec meeting: the Council did not agree the EU budget (MFF), and
-    // trilogue cannot start until it does. No December expectation.
-    // Open-ended: stays "We are here" until the Council agrees the budget.
-    // When it does, replace `ongoing: true` with the real `ends` date and
-    // give Trilogue its confirmed start, or the marker moves too early.
-    { date: '2026-12-01', ongoing: true, label: 'Since Dec 2026', step: 'Council seeks agreement on the EU budget', actor: 'Council of the EU' },
-    { date: '2027-01-01', label: 'Early 2027', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
+    // Trilogue cannot start until EU leaders agree the EU budget (MFF). They
+    // failed on 26-27 Nov, called off the December attempt, and meet again
+    // on 21 Jan 2027. Open-ended: stays "We are here" until they agree, even
+    // if that summit fails too. When they agree, replace `ongoing: true` with
+    // the real `ends` date and give Trilogue its confirmed start.
+    { date: '2026-12-01', ongoing: true, label: 'Next summit 21 Jan 2027', step: 'EU leaders seek agreement on the EU budget', actor: 'European Council' },
+    { date: '2027-02-01', label: 'After the budget deal', step: 'Trilogue negotiations', actor: 'Commission + Parliament + Council' },
     // TODO: exact timing from Jeroen's email on the Council meeting.
   ],
 
   timelineCta: {
-    text: 'Trilogue is expected in early 2027. Sign while the text can still change.',
+    text: 'Trilogue starts once EU leaders agree the budget. Sign while the text can still change.',
     linkText: 'Add your signature',
     // Root-relative, so the link works from both pages.
     href: '/#sign',
@@ -53,7 +53,7 @@ const FP10 = {
   // names and photos from the deck are deliberately omitted.
   trilogue: {
     heading: 'Three institutions settle the final text',
-    centre: { name: 'Trilogue', timing: 'Early 2027' },
+    centre: { name: 'Trilogue', timing: 'After the budget deal' },
     actors: [
       { name: 'European Commission', brings: 'Its original FP10 proposal', when: 'July 2025' },
       // Not "which names Design": the brief (section 5) says neither text
@@ -757,8 +757,8 @@ const FP10 = {
     const { steps, nowIndex } = timelineSteps();
     const now = steps[nowIndex];
     if (!now) { host.closest('.now-line').hidden = true; return; }
-    // Mid-sentence here, so "Since Dec 2026" reads "since Dec 2026".
-    host.textContent = now.step + ', ' + now.label.replace(/^Since /, 'since ');
+    // Mid-sentence here, so "Next summit" reads "next summit".
+    host.textContent = now.step + ', ' + now.label.replace(/^(Since|Next) /, (w) => w.toLowerCase());
   }
 
   // --- 6. Pillar II's windows, shared by the sections below --------------
