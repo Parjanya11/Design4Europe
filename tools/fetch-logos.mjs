@@ -8,7 +8,7 @@
 // Writes originals to assets/source/logos/, then `node logos.mjs` turns
 // them into the WebP the page uses. Also writes tools/out/logo-sheet.png
 // (every logo on a chip-sized white tile) and prints the chip markup to
-// paste into the banner in index.html.
+// paste into the grid in index.html.
 //
 // Finding a better file for a logo: search the organisation's site (view
 // source, look for "logo" in img src) or Wikimedia Commons. Only use it if
@@ -148,9 +148,9 @@ if (results.length) {
     .toFile(path.join(OUT, 'logo-sheet.png'));
   console.log('\nReview sheet: tools/out/logo-sheet.png');
 
-  console.log('\nChip markup for the banner in index.html (then run `node logos.mjs`):\n');
+  console.log('\nTile markup for the Organisations grid in index.html (then run `node logos.mjs`):\n');
   for (const r of results) {
     const alt = r.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    console.log(`        <div class="logo-chip${r.wide ? ' wide' : ''}"><img src="assets/logos/${r.slug}.webp" alt="${alt}" /></div>`);
+    console.log(`            <div class="logo-tile"><img src="assets/logos/${r.slug}.webp" alt="${alt}" loading="lazy" /></div>`);
   }
 }

@@ -22,16 +22,46 @@ navLinks.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setNav(false));
 });
 
-// --- Signatory logos, second appearance -----------------------------------
-// The logo list is written once, in the banner under the hero. Copy it into
-// the Organisations tab as a grid rather than keeping a second hand-maintained
-// list. Done before the marquee setup below, which clones the banner chips.
+// --- Long lists, cut off --------------------------------------------------
+// A list taller than its .cut wrapper fades out at the bottom, with a button
+// under it that opens the rest. The heights are in styles.css. Once open, the
+// button sticks to the bottom of the screen, so a reader part-way down 700
+// names can always close the list again.
+function addCutoff(cut, label) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cut-more';
+  btn.setAttribute('aria-controls', cut.id);
+  const set = (open) => {
+    cut.classList.toggle('is-open', open);
+    btn.textContent = open ? 'Show fewer' : label;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => {
+    const open = !cut.classList.contains('is-open');
+    set(open);
+    // Closing removes thousands of pixels above the reader: bring them back
+    // to the list instead of leaving them wherever the page lands.
+    if (!open) cut.closest('.signatories').scrollIntoView({ behavior: 'instant' });
+  });
+  // The browser's own find scrolls inside the cut list; open it then.
+  cut.addEventListener('scroll', () => {
+    if (!cut.scrollTop || cut.classList.contains('is-open')) return;
+    cut.scrollTop = 0;
+    set(true);
+  });
+  cut.classList.add('is-cut');
+  set(false);
+  cut.after(btn);
+}
+
+// --- Organisations tab ----------------------------------------------------
+// Each logo is written once in index.html: in the banner under the hero, or
+// in this grid. Copy the banner's into the grid and sort by name. Done before
+// the marquee setup below, which clones the banner chips.
 const logoGrid = document.getElementById('logoGrid');
 if (logoGrid) {
-  const sortKey = (img) => img.alt.toLowerCase().replace(/^the /, '');
-  const logos = [...document.querySelectorAll('.logo-banner .logo-chip img')]
-    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'en'));
-  for (const img of logos) {
+  for (const img of document.querySelectorAll('.logo-banner .logo-chip img')) {
     const tile = document.createElement('div');
     tile.className = 'logo-tile';
     const copy = img.cloneNode(false);
@@ -40,29 +70,12 @@ if (logoGrid) {
     tile.appendChild(copy);
     logoGrid.appendChild(tile);
   }
-  document.getElementById('orgCount').textContent = logos.length;
-
-  // Phones show the first few logos and a button for the rest; the CSS
-  // hides the extra tiles below 900px only, so desktop is unchanged.
-  const LOGOS_ON_PHONE = 8;
-  if (logos.length > LOGOS_ON_PHONE) {
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'logo-more';
-    more.setAttribute('aria-controls', 'logoGrid');
-    more.setAttribute('aria-expanded', 'false');
-    const label = () => {
-      const open = logoGrid.classList.contains('is-expanded');
-      more.textContent = open ? 'Show fewer' : 'Show all ' + logos.length;
-      more.setAttribute('aria-expanded', String(open));
-    };
-    more.addEventListener('click', () => {
-      logoGrid.classList.toggle('is-expanded');
-      label();
-    });
-    label();
-    logoGrid.after(more);
-  }
+  const sortKey = (tile) => tile.firstElementChild.alt.toLowerCase().replace(/^the /, '');
+  const tiles = [...logoGrid.children]
+    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'en'));
+  logoGrid.append(...tiles);
+  document.getElementById('orgCount').textContent = tiles.length;
+  addCutoff(document.getElementById('logoCut'), 'See all ' + tiles.length + ' logos');
 }
 
 // --- Signatory tabs -------------------------------------------------------
@@ -93,18 +106,25 @@ sigTabs.forEach((tab, i) => {
 });
 
 // --- Seamless logo marquee ----------------------------------------------
-// Duplicate each row so the -50% keyframe loops without a visible jump.
+// Duplicate each row so the -50% keyframe loops without a visible jump. A
+// short row is first repeated until it is wider than any likely screen, or
+// the loop would show a gap at its end.
 // Clones are marked aria-hidden: they exist only to make the loop seamless,
 // and without this a screen reader would announce every logo twice per row.
 // Duration follows the row's length, so every row moves at the same speed
 // however many logos it holds.
 const MARQUEE_PX_PER_SECOND = 60;
+const MARQUEE_MIN_LOOP_PX = 3900;
 document.querySelectorAll('.marquee-track').forEach((track) => {
-  [...track.children].forEach((chip) => {
-    const clone = chip.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
-  });
+  const chips = [...track.children];
+  const repeats = 2 * Math.ceil(MARQUEE_MIN_LOOP_PX / track.scrollWidth);
+  for (let i = 1; i < repeats; i++) {
+    chips.forEach((chip) => {
+      const clone = chip.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+  }
   const loopWidth = track.scrollWidth / 2;
   track.style.animationDuration = (loopWidth / MARQUEE_PX_PER_SECOND).toFixed(1) + 's';
 });
@@ -341,6 +361,10 @@ form.addEventListener('submit', async (e) => {
       frag.appendChild(entry);
     }
     listEl.appendChild(frag);
+    // A short list (a preview's, for one) needs no cut.
+    if (people.length > 24) {
+      addCutoff(document.getElementById('peopleCut'), 'See all ' + num(people.length) + ' individuals');
+    }
 
     // Account for people who signed but asked not to be named, so the
     // headline total is not contradicted by a shorter list beneath it.

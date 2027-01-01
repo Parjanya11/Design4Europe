@@ -116,22 +116,29 @@ for (const width of WIDTHS) {
     }
   }
 
-  // Phones: the logo grid shows 8, and "Show all" reveals the rest.
-  if (pagePath === '/' && width < 900) {
-    const logos = await page.evaluate(() => {
-      const tiles = [...document.querySelectorAll('#logoGrid .logo-tile')];
-      const shown = () => tiles.filter((t) => getComputedStyle(t).display !== 'none').length;
-      const btn = document.querySelector('.logo-more');
-      if (!btn) return 'no Show all button';
-      const before = shown();
-      if (before !== 8 || btn.textContent !== `Show all ${tiles.length}`) return `before: ${before} shown, button "${btn.textContent}"`;
-      btn.click();
-      const after = shown();
-      const ok = after === tiles.length && btn.getAttribute('aria-expanded') === 'true';
-      btn.click();
-      return ok ? '' : `after: ${after} of ${tiles.length} shown, aria-expanded ${btn.getAttribute('aria-expanded')}`;
+  // Both signatory lists are cut off, open in full, and close again.
+  if (pagePath === '/') {
+    const lists = await page.evaluate(async () => {
+      const out = [];
+      for (const [tab, id] of [['tabPeople', 'peopleCut'], ['tabOrgs', 'logoCut']]) {
+        document.getElementById(tab).click();
+        const cut = document.getElementById(id);
+        const btn = cut.nextElementSibling;
+        if (!btn || !btn.matches('.cut-more')) { out.push(`${id}: no See all button`); continue; }
+        const hidden = () => cut.scrollHeight - cut.clientHeight;
+        const before = hidden();
+        btn.click();
+        const open = hidden(), expanded = btn.getAttribute('aria-expanded');
+        btn.click();
+        const after = hidden();
+        if (before < 50 || open > 1 || expanded !== 'true' || after !== before) {
+          out.push(`${id}: hides ${before}px, then ${open}px when open (aria-expanded ${expanded}), then ${after}px`);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return out;
     });
-    if (logos) problems.push(`logo grid: ${logos}`);
+    problems.push(...lists);
   }
 
   // The map: a cell opens the panel below its row, and only one is open.

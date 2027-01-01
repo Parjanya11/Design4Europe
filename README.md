@@ -100,11 +100,16 @@ It leaves alone anyone who signed as themselves and again for their institution,
 2. Look for a cleaner official file, ideally an SVG: view the source of the organisation's site and search for "logo", or try Wikimedia Commons. Only use it if it's the same design as the one you were sent.
 3. Add an entry to `tools/logo-sources.json`: `url` for a web file, or `supplied` with the inbox filename if there's no web version. The `note` field records why.
 4. In `tools/`, run `npm run logos:fetch -- SLUG`, then `npm run logos`. The first downloads the file or trims the supplied one into `assets/source/logos/`. It refuses SVGs with scripts or external references and rejects logos that render blank on white. It also writes a review sheet to `tools/out/logo-sheet.png`. Check that sheet before going on. The second writes the resized WebP to `assets/logos/`.
-5. Paste the chip line that `logos:fetch` prints into the **banner** in `index.html`, in alphabetical order: row one for institutions, row two for studios and companies. There is only one list. The Organisations tab further down copies it as a grid, and its count follows.
+5. Paste the line that `logos:fetch` prints into the **Organisations grid** (`#logoGrid`) in `index.html`. Order doesn't matter: `script.js` sorts the grid by name, and the count follows.
    ```html
-   <div class="logo-chip"><img src="assets/logos/NAME.webp" alt="Organisation name" /></div>
+   <div class="logo-tile"><img src="assets/logos/NAME.webp" alt="Organisation name" loading="lazy" /></div>
    ```
-   The script adds `wide` for long wordmarks.
+
+The **banner under the hero** is only for close collaborators, associations and a selection of universities, as agreed with Hilbrand on 18 December. Each logo is written once: in the banner or in the grid, never both. The script copies the banner's logos into the grid. To move one up, cut its tile from the grid and add it to the banner as `<div class="logo-chip"><img src="..." alt="..." /></div>`, with `logo-chip wide` for long wordmarks.
+
+### Change where the signatory lists are cut off
+
+Both lists fade out with a "See all" button. The heights are in `styles.css`: `--rows` under `.cut-logos` (rows of logos) and `max-height` under `.cut-people`, each with a phone value below it.
 
 ### Update FP10 content
 

@@ -85,117 +85,43 @@
     <!-- Filled by script.js from the public signatory counts; stays hidden
          if they cannot be loaded. -->
     <p class="signed-line" id="signedLine" hidden></p>
-    <!-- Two bars: institutions above, companies and studios below.
-         The top bar runs in order of relevance, as Hilbrand asked on
-         23 Nov: his four named first, then design universities and
-         schools, institutes and centres, professional associations, and
-         research organisations. The lower bar scrolls the other way so
-         the pair reads as one unit rather than two identical strips. -->
+    <!-- Two bars: close collaborators and associations above, universities
+         below. Hilbrand, 18 Dec: this banner shows support from general
+         European institutes, so it holds only these. Every other
+         organisation is listed once, in the grid in the Signatories
+         section; script.js adds the banner's logos to that grid. -->
     <div class="marquee">
       <div class="marquee-track">
-        <!-- First, as Hilbrand asked -->
-        <div class="logo-chip wide"><img src="assets/logos/sid.webp" alt="Società Italiana di Design" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/aalto-arts.webp" alt="Aalto University School of Arts, Design and Architecture" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/sapienza.webp" alt="Sapienza Università di Roma" /></div>
-        <div class="logo-chip"><img src="assets/logos/design-school-kolding.webp" alt="Design School Kolding" /></div>
-        <!-- Design universities and schools -->
-        <div class="logo-chip"><img src="assets/logos/polimi-design.webp" alt="Politecnico di Milano, Scuola del Design" /></div>
+        <!-- Close collaborators and associations -->
         <div class="logo-chip wide"><img src="assets/logos/tu-delft-ide.webp" alt="TU Delft, Industrial Design Engineering" /></div>
-        <div class="logo-chip"><img src="assets/logos/tue-id.webp" alt="TU/e Industrial Design" /></div>
-        <div class="logo-chip"><img src="assets/logos/tum.webp" alt="Technical University of Munich" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/paris-saclay-design-spot.webp" alt="Universite Paris-Saclay, Design Spot" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/ciid.webp" alt="Copenhagen Institute of Interaction Design" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/kask-conservatorium.webp" alt="KASK &amp; Conservatorium, HOGENT and Howest" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/easd-alcoi.webp" alt="EASD Alcoi" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/esdapc.webp" alt="Escola Superior de Disseny i d'Arts Plàstiques de Catalunya" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/universitat-valencia.webp" alt="Universitat de València" /></div>
-        <div class="logo-chip"><img src="assets/logos/besign.webp" alt="BESIGN, The Sustainable Design School" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/uvt.webp" alt="West University of Timișoara" /></div>
-        <div class="logo-chip"><img src="assets/logos/phd-sdps.webp" alt="PhD in Service Design for Public Sector" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/konstfack.webp" alt="Konstfack University of Arts, Crafts and Design" /></div>
-        <div class="logo-chip"><img src="assets/logos/umprum.webp" alt="UMPRUM Academy of Arts, Architecture and Design in Prague" /></div>
-        <div class="logo-chip"><img src="assets/logos/unibo.webp" alt="Università di Bologna" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/etsiadi.webp" alt="ETSIADI, Universitat Politècnica de València" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/barleti.webp" alt="Barleti University" /></div>
-        <div class="logo-chip"><img src="assets/logos/basque-culinary-center.webp" alt="Basque Culinary Center" /></div>
-        <div class="logo-chip"><img src="assets/logos/cy-tech.webp" alt="CY Tech" /></div>
-        <div class="logo-chip"><img src="assets/logos/new-art-school.webp" alt="The New Art School" /></div>
-        <!-- Design institutes and centres -->
-        <div class="logo-chip wide"><img src="assets/logos/danish-design-center.webp" alt="Danish Design Center" /></div>
-        <div class="logo-chip"><img src="assets/logos/dutch-design-foundation.webp" alt="Dutch Design Foundation" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/idz-berlin.webp" alt="Internationales Design Zentrum Berlin" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/german-design-council.webp" alt="German Design Council" /></div>
-        <div class="logo-chip"><img src="assets/logos/bcd.webp" alt="Barcelona Creativity &amp; Design Foundation" /></div>
-        <div class="logo-chip"><img src="assets/logos/bayern-design.webp" alt="bayern design" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/bulgarian-design-council.webp" alt="Bulgarian Design Council" /></div>
-        <div class="logo-chip"><img src="assets/logos/flanders-dc.webp" alt="Flanders District of Creativity" /></div>
-        <div class="logo-chip"><img src="assets/logos/wallonie-design.webp" alt="Wallonie Design" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/fundacio-disseny.webp" alt="Fundació del Disseny Comunitat Valenciana" /></div>
-        <div class="logo-chip"><img src="assets/logos/greek-design-matters.webp" alt="Greek Design Matters" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/pakhuis-de-zwijger.webp" alt="Pakhuis de Zwijger" /></div>
-        <div class="logo-chip"><img src="assets/logos/architecture-fund-albania.webp" alt="Architecture Fund in Albania" /></div>
-        <div class="logo-chip"><img src="assets/logos/arxiu-valencia-disseny.webp" alt="Arxiu Valencià del Disseny" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/czechdesign.webp" alt="CZECHDESIGN" /></div>
-        <div class="logo-chip"><img src="assets/logos/dde.webp" alt="Design Development Eindhoven" /></div>
-        <div class="logo-chip"><img src="assets/logos/designregio-kortrijk.webp" alt="Designregio Kortrijk" /></div>
-        <div class="logo-chip"><img src="assets/logos/de-winkelhaak.webp" alt="De Winkelhaak" /></div>
-        <div class="logo-chip"><img src="assets/logos/mikser.webp" alt="Mikser" /></div>
-        <!-- Professional associations -->
+        <div class="logo-chip wide"><img src="assets/logos/sid.webp" alt="Società Italiana di Design" /></div>
         <div class="logo-chip"><img src="assets/logos/cumulus.webp" alt="Cumulus Association" /></div>
         <div class="logo-chip wide"><img src="assets/logos/beda.webp" alt="BEDA" /></div>
-        <div class="logo-chip"><img src="assets/logos/vdid.webp" alt="Verband Deutscher Industrie Designer" /></div>
-        <div class="logo-chip"><img src="assets/logos/bdg.webp" alt="BDG Berufsverband Kommunikationsdesign" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/designaustria.webp" alt="designaustria" /></div>
-        <div class="logo-chip"><img src="assets/logos/ainb.webp" alt="AINB, association of interior architects" /></div>
         <div class="logo-chip"><img src="assets/logos/creativefed.webp" alt="CreativeFED" /></div>
-        <div class="logo-chip"><img src="assets/logos/ekip.webp" alt="EKIP" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/design-education-trust.webp" alt="The Design Education Trust" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/design-society.webp" alt="The Design Society" /></div>
         <div class="logo-chip"><img src="assets/logos/bno.webp" alt="BNO, Beroepsorganisatie Nederlandse Ontwerpers" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/design-for-all.webp" alt="Design for All International" /></div>
-        <!-- Research organisations and networks -->
+        <div class="logo-chip"><img src="assets/logos/dutch-design-foundation.webp" alt="Dutch Design Foundation" /></div>
+        <div class="logo-chip"><img src="assets/logos/ekip.webp" alt="EKIP" /></div>
         <div class="logo-chip"><img src="assets/logos/clicknl.webp" alt="ClickNL" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/wageningen-ur.webp" alt="Wageningen University & Research" /></div>
-        <div class="logo-chip"><img src="assets/logos/esc-systemic-codesign.webp" alt="Expertisenetwerk Systemisch Co-design" /></div>
-        <div class="logo-chip"><img src="assets/logos/fab-city.webp" alt="Fab City Foundation" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/iaac-fablab-bcn.webp" alt="IaaC Fab Lab Barcelona" /></div>
-        <div class="logo-chip"><img src="assets/logos/circular-economy-forum-austria.webp" alt="Circular Economy Forum Austria" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/21st-europe.webp" alt="21st Europe" /></div>
-        <div class="logo-chip"><img src="assets/logos/gig.webp" alt="Global Innovation Gathering" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/p2p-lab.webp" alt="P2P Lab" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/danish-design-center.webp" alt="Danish Design Center" /></div>
       </div>
     </div>
     <div class="marquee marquee-reverse">
       <div class="marquee-track">
-        <!-- Companies and studios -->
-        <div class="logo-chip wide"><img src="assets/logos/dassault-systemes.webp" alt="Dassault Systèmes" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/brand-brief.webp" alt="Brand.Brief" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/curis-design.webp" alt="Curis Design" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/designtech.webp" alt="Designtech" /></div>
-        <div class="logo-chip"><img src="assets/logos/meso.webp" alt="MESO Digital Interiors" /></div>
-        <div class="logo-chip"><img src="assets/logos/normal-people.webp" alt="Normal People" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/omvorm.webp" alt="omvorm" /></div>
-        <div class="logo-chip"><img src="assets/logos/pdr.webp" alt="pdr." /></div>
-        <div class="logo-chip wide"><img src="assets/logos/studio-peter-post.webp" alt="studio peter post x petra esveld" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/a-bz.webp" alt="Afdeling Buitengewone Zaken" /></div>
-        <div class="logo-chip"><img src="assets/logos/barski-design.webp" alt="Barski Design" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/cbh-designledelse.webp" alt="CBH Prosjekt &amp; Designledelse" /></div>
-        <div class="logo-chip"><img src="assets/logos/cru.webp" alt="CRU" /></div>
-        <div class="logo-chip"><img src="assets/logos/fontana-design.webp" alt="Fontana Design" /></div>
-        <div class="logo-chip"><img src="assets/logos/frame-creative-group.webp" alt="Frame Creative Group" /></div>
-        <div class="logo-chip"><img src="assets/logos/holon.webp" alt="Holon" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/made-by-makers.webp" alt="Made by Makers" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/mediacomm.webp" alt="MediaComm" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/new-standards.webp" alt="NEW STANDARD.S" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/penrose.webp" alt="Penrose CDB" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/poside.webp" alt="POSIDE" /></div>
-        <div class="logo-chip"><img src="assets/logos/reframing-studio.webp" alt="Reframing Studio" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/sonder-collective.webp" alt="Sonder Collective" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/stirling-design.webp" alt="Stirling Design International" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/strategikagent.webp" alt="StrategiKagent" /></div>
-        <div class="logo-chip"><img src="assets/logos/uppercut-design.webp" alt="Uppercut Design" /></div>
-        <div class="logo-chip"><img src="assets/logos/vorn.webp" alt="VORN, The Berlin Fashion Hub" /></div>
-        <div class="logo-chip wide"><img src="assets/logos/woma.webp" alt="WoMa" /></div>
+        <!-- Universities -->
+        <div class="logo-chip wide"><img src="assets/logos/aalto-arts.webp" alt="Aalto University School of Arts, Design and Architecture" /></div>
+        <div class="logo-chip"><img src="assets/logos/polimi-design.webp" alt="Politecnico di Milano, Scuola del Design" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/sapienza.webp" alt="Sapienza Università di Roma" /></div>
+        <div class="logo-chip"><img src="assets/logos/design-school-kolding.webp" alt="Design School Kolding" /></div>
+        <div class="logo-chip"><img src="assets/logos/tue-id.webp" alt="TU/e Industrial Design" /></div>
+        <div class="logo-chip"><img src="assets/logos/tum.webp" alt="Technical University of Munich" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/paris-saclay-design-spot.webp" alt="Université Paris-Saclay, Design Spot" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/konstfack.webp" alt="Konstfack University of Arts, Crafts and Design" /></div>
+        <div class="logo-chip"><img src="assets/logos/umprum.webp" alt="UMPRUM Academy of Arts, Architecture and Design in Prague" /></div>
+        <div class="logo-chip"><img src="assets/logos/unibo.webp" alt="Università di Bologna" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/kask-conservatorium.webp" alt="KASK &amp; Conservatorium, HOGENT and Howest" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/universitat-valencia.webp" alt="Universitat de València" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/etsiadi.webp" alt="ETSIADI, Universitat Politècnica de València" /></div>
+        <div class="logo-chip wide"><img src="assets/logos/uvt.webp" alt="West University of Timișoara" /></div>
       </div>
     </div>
   </section>
@@ -463,14 +389,89 @@
         </button>
       </div>
 
-      <!-- The logo list lives once, in the banner under the hero; script.js
-           copies it here as a grid, so the two can never drift apart. -->
+      <!-- Every organisation that is not in the banner under the hero.
+           script.js adds the banner's logos, sorts the lot by name, and
+           cuts both lists off with a fade and a "See all" button. -->
       <div class="sig-panel" role="tabpanel" id="panelOrgs" aria-labelledby="tabOrgs" tabindex="0">
-        <div class="logo-grid" id="logoGrid"></div>
+        <div class="cut cut-logos" id="logoCut">
+          <div class="logo-grid" id="logoGrid">
+            <div class="logo-tile"><img src="assets/logos/21st-europe.webp" alt="21st Europe" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/a-bz.webp" alt="Afdeling Buitengewone Zaken" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/ainb.webp" alt="AINB, association of interior architects" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/architecture-fund-albania.webp" alt="Architecture Fund in Albania" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/arxiu-valencia-disseny.webp" alt="Arxiu Valencià del Disseny" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/bcd.webp" alt="Barcelona Creativity &amp; Design Foundation" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/barleti.webp" alt="Barleti University" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/barski-design.webp" alt="Barski Design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/basque-culinary-center.webp" alt="Basque Culinary Center" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/bayern-design.webp" alt="bayern design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/bdg.webp" alt="BDG Berufsverband Kommunikationsdesign" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/besign.webp" alt="BESIGN, The Sustainable Design School" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/brand-brief.webp" alt="Brand.Brief" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/bulgarian-design-council.webp" alt="Bulgarian Design Council" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/cbh-designledelse.webp" alt="CBH Prosjekt &amp; Designledelse" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/circular-economy-forum-austria.webp" alt="Circular Economy Forum Austria" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/ciid.webp" alt="Copenhagen Institute of Interaction Design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/cru.webp" alt="CRU" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/curis-design.webp" alt="Curis Design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/cy-tech.webp" alt="CY Tech" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/czechdesign.webp" alt="CZECHDESIGN" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/dassault-systemes.webp" alt="Dassault Systèmes" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/de-winkelhaak.webp" alt="De Winkelhaak" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/dde.webp" alt="Design Development Eindhoven" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/design-education-trust.webp" alt="The Design Education Trust" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/design-for-all.webp" alt="Design for All International" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/design-society.webp" alt="The Design Society" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/designaustria.webp" alt="designaustria" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/designregio-kortrijk.webp" alt="Designregio Kortrijk" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/designtech.webp" alt="Designtech" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/easd-alcoi.webp" alt="EASD Alcoi" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/esdapc.webp" alt="Escola Superior de Disseny i d'Arts Plàstiques de Catalunya" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/esc-systemic-codesign.webp" alt="Expertisenetwerk Systemisch Co-design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/fab-city.webp" alt="Fab City Foundation" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/flanders-dc.webp" alt="Flanders District of Creativity" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/fontana-design.webp" alt="Fontana Design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/frame-creative-group.webp" alt="Frame Creative Group" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/fundacio-disseny.webp" alt="Fundació del Disseny Comunitat Valenciana" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/german-design-council.webp" alt="German Design Council" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/gig.webp" alt="Global Innovation Gathering" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/greek-design-matters.webp" alt="Greek Design Matters" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/holon.webp" alt="Holon" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/iaac-fablab-bcn.webp" alt="IaaC Fab Lab Barcelona" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/idz-berlin.webp" alt="Internationales Design Zentrum Berlin" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/made-by-makers.webp" alt="Made by Makers" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/mediacomm.webp" alt="MediaComm" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/meso.webp" alt="MESO Digital Interiors" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/mikser.webp" alt="Mikser" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/new-art-school.webp" alt="The New Art School" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/new-standards.webp" alt="NEW STANDARD.S" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/normal-people.webp" alt="Normal People" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/omvorm.webp" alt="omvorm" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/p2p-lab.webp" alt="P2P Lab" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/pakhuis-de-zwijger.webp" alt="Pakhuis de Zwijger" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/pdr.webp" alt="pdr." loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/penrose.webp" alt="Penrose CDB" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/phd-sdps.webp" alt="PhD in Service Design for Public Sector" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/poside.webp" alt="POSIDE" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/reframing-studio.webp" alt="Reframing Studio" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/sonder-collective.webp" alt="Sonder Collective" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/stirling-design.webp" alt="Stirling Design International" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/strategikagent.webp" alt="StrategiKagent" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/studio-peter-post.webp" alt="studio peter post x petra esveld" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/uppercut-design.webp" alt="Uppercut Design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/vdid.webp" alt="Verband Deutscher Industrie Designer" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/vorn.webp" alt="VORN, The Berlin Fashion Hub" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/wageningen-ur.webp" alt="Wageningen University &amp; Research" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/wallonie-design.webp" alt="Wallonie Design" loading="lazy" /></div>
+            <div class="logo-tile"><img src="assets/logos/woma.webp" alt="WoMa" loading="lazy" /></div>
+          </div>
+        </div>
       </div>
 
       <div class="sig-panel" role="tabpanel" id="panelPeople" aria-labelledby="tabPeople" tabindex="0" hidden>
-        <div class="roll-list" id="rollList" aria-live="polite"></div>
+        <div class="cut cut-people" id="peopleCut">
+          <div class="roll-list" id="rollList"></div>
+        </div>
         <p class="roll-note" id="rollNote" hidden></p>
       </div>
     </div>
