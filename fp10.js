@@ -29,7 +29,7 @@ const FP10 = {
     { date: '2025-07-01', label: 'Jul 2025', step: 'Commission publishes FP10 proposal', actor: 'European Commission' },
     { date: '2026-06-01', label: 'Jun 2026', step: 'Council agrees its FP10 position', actor: 'Council of the EU' },
     { date: '2026-11-10', label: '10 Nov 2026', step: 'ITRE committee votes on compromise amendment', actor: 'European Parliament' },
-    { date: '2026-11-23', label: '23 Nov 2026', step: 'Parliament plenary vote', actor: 'European Parliament' },
+    { date: '2026-11-25', label: '25 Nov 2026', step: 'Parliament plenary vote', actor: 'European Parliament' },
     { date: '2026-11-26', ends: '2026-11-27', label: '26–27 Nov 2026', step: 'EU heads of government meet', actor: 'European Council' },
     // 2 Dec meeting: the Council did not agree the EU budget (MFF), and
     // trilogue cannot start until it does. No December expectation.
@@ -58,7 +58,7 @@ const FP10 = {
       { name: 'European Commission', brings: 'Its original FP10 proposal', when: 'July 2025' },
       // Not "which names Design": the brief (section 5) says neither text
       // names Design as a discipline, and that gap is the campaign's point.
-      { name: 'European Parliament', brings: 'Its compromise text', when: 'Plenary vote 23 Nov 2026' },
+      { name: 'European Parliament', brings: 'Its compromise text', when: 'Plenary vote 25 Nov 2026' },
       { name: 'Council of the EU', brings: 'Its agreed FP10 position', when: 'June 2026' },
     ],
   },
